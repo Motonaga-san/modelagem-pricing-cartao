@@ -1044,8 +1044,12 @@ export default function PricingLab({ data }: { data: LabDataset }) {
             <section className="card">
               <header className="card-head">
                 <div>
-                  <h2>Parâmetros Econômicos e Sensibilidade</h2>
-                  <p>Ajuste premissas de receita/custo ou a sensibilidade ao preço para testar robustez.</p>
+                  <h2>Premissas Econômicas e Cenários de Sensibilidade</h2>
+                  <p>
+                    Ajuste as premissas de receitas, custos e comportamento dos clientes para avaliar diferentes cenários
+                    econômicos e seus impactos sobre a rentabilidade da carteira. Teste a robustez dos resultados diante de
+                    mudanças nas condições de mercado.
+                  </p>
                 </div>
                 <div className="btn-group">
                   {(Object.keys(ECON_PRESETS) as EconPresetKey[]).map((key) => (
