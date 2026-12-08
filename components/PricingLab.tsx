@@ -783,21 +783,21 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                             x={x + rectW / 2}
                             y={y - 6}
                             textAnchor="middle"
-                            fontSize="10.5"
+                            fontSize="11.5"
                             fontWeight="700"
                             fill={bar.isUser ? '#cc092f' : '#252525'}
                             fontFamily="JetBrains Mono, monospace"
                           >
                             {bar.profitM.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                           </text>
-                          <text x={x + rectW / 2} y={220} textAnchor="middle" fontSize="10" fill="#334155">
+                          <text x={x + rectW / 2} y={220} textAnchor="middle" fontSize="11" fill="#334155" fontWeight="600">
                             {bar.label}
                           </text>
                           <text
                             x={x + rectW / 2}
                             y={234}
                             textAnchor="middle"
-                            fontSize="9.5"
+                            fontSize="10"
                             fill="#64748b"
                             fontFamily="JetBrains Mono, monospace"
                           >
@@ -874,26 +874,26 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                       return (
                         <g key={frac}>
                           <line x1={60} x2={580} y1={y} y2={y} stroke="#e2e8f0" strokeDasharray="3 3" />
-                          <text
-                            x={54}
-                            y={y + 3.5}
-                            textAnchor="end"
-                            fontSize="10"
-                            fill="#059669"
-                            fontFamily="JetBrains Mono, monospace"
-                          >
-                            {pTick.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} mi
-                          </text>
-                          <text
-                            x={586}
-                            y={y + 3.5}
-                            textAnchor="start"
-                            fontSize="10"
-                            fill="#e11d48"
-                            fontFamily="JetBrains Mono, monospace"
-                          >
-                            {Math.round(cTick)}%
-                          </text>
+                           <text
+                             x={54}
+                             y={y + 3.5}
+                             textAnchor="end"
+                             fontSize="11.5"
+                             fill="#059669"
+                             fontFamily="JetBrains Mono, monospace"
+                           >
+                             {pTick.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} mi
+                           </text>
+                           <text
+                             x={586}
+                             y={y + 3.5}
+                             textAnchor="start"
+                             fontSize="11.5"
+                             fill="#e11d48"
+                             fontFamily="JetBrains Mono, monospace"
+                           >
+                             {Math.round(cTick)}%
+                           </text>
                         </g>
                       );
                     })}
@@ -914,7 +914,7 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                               strokeWidth="1.2"
                               strokeDasharray="4 3"
                             />
-                            <text x={578} y={yGuard - 4} textAnchor="end" fontSize="9.5" fontWeight="600" fill="#d97706">
+                            <text x={578} y={yGuard - 4} textAnchor="end" fontSize="11" fontWeight="600" fill="#d97706">
                               Teto agregado +3 pp ({formatPct(guardChurnPct, 1)})
                             </text>
                           </g>
@@ -1370,16 +1370,16 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                   return (
                     <g key={frac}>
                       <line x1={64} x2={624} y1={y} y2={y} stroke="#e2e8f0" strokeDasharray="3 3" />
-                      <text
-                        x={58}
-                        y={y + 4}
-                        textAnchor="end"
-                        fontSize="10"
-                        fill="#64748b"
-                        fontFamily="JetBrains Mono, monospace"
-                      >
-                        {formatBRLUnit(val)}
-                      </text>
+                       <text
+                         x={58}
+                         y={y + 4}
+                         textAnchor="end"
+                         fontSize="9"
+                         fill="#64748b"
+                         fontFamily="JetBrains Mono, monospace"
+                       >
+                         {formatBRLUnit(val)}
+                       </text>
                     </g>
                   );
                 })}
@@ -1398,14 +1398,14 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                         x={x + rectW / 2}
                         y={y - 6}
                         textAnchor="middle"
-                        fontSize="10"
+                        fontSize="9"
                         fontWeight="700"
                         fill={item.isUser ? '#cc092f' : '#252525'}
                         fontFamily="JetBrains Mono, monospace"
                       >
                         {formatBRLUnit(item.clvCard)}
                       </text>
-                      <text x={x + rectW / 2} y={224} textAnchor="middle" fontSize="10" fill="#334155">
+                      <text x={x + rectW / 2} y={224} textAnchor="middle" fontSize="9" fill="#334155">
                         {item.label}
                       </text>
                     </g>
