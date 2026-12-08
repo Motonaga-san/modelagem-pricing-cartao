@@ -42,7 +42,7 @@ O botão **Copiar cenário JSON** exporta a política e a economia vigentes.
 | Matriz de reajuste (heatmap) | Quanto estou reajustando em cada segmento × categoria e qual o risco de churn? |
 | Presets | Como minha simulação se compara às referências? Presets otimizados avisam quando a economia base muda. |
 | Lucro por política | Qual o lucro e o churn de cada preset vs. a minha política? |
-| Curva de lucro e churn | O que aconteceria com um reajuste **uniforme** de 0% a 30%? Onde está o guardrail de +3 pp? |
+| Curva de lucro e churn | O que aconteceria com um reajuste **uniforme** de 0% a 30%? Onde está meu ponto uniforme, o guardrail e a curva base quando mudo a economia? |
 | Parâmetros econômicos e sensibilidade | Quanto do lucro vem de intercâmbio, rotativo, recompensas, opex e anuidade? Como o ranking muda se eu errar a premissa? |
 
 **Aba CLV de Longo Prazo (3–7 anos)**
@@ -160,6 +160,8 @@ Todos entram apenas no **lucro**; **não alteram o churn** (exceto pela sensibil
 - **Taxa do rotativo ≠ margem líquida.** A taxa cobrada do cliente não é o que sobra para o banco após funding, inadimplência e tributos.
 - **Anuidade cheia ≠ anuidade efetiva.** Descontos e isenções reduzem a receita; o `fee_base` já reflete o desconto médio por cartão.
 - **Recompensas:** o custo relevante é o **efetivamente resgatado**, não o acumulado nominal (breakage, subsídios, parceiros).
+
+> **Leitura da curva uniforme.** O card "Curva de Lucro e Churn" é um cenário em que **todas** as células recebem o mesmo `d`; ele **não** responde aos sliders da matriz. O marcador vertical mostra o ponto da política atual quando ela é uniforme. Ao mudar a economia ou a sensibilidade, a curva é recalculada; a linha **tracejada cinza** mantém o lucro com as premissas iniciais, para comparar o deslocamento.
 
 ### 4.3 Sensibilidade ao preço (multiplicador de churn)
 

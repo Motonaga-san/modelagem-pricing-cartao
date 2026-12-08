@@ -21,8 +21,8 @@ o efeito em **receita, lucro, TPV e churn** em 12 meses.
   aviso quando a economia base muda.
 - **Parâmetros econômicos e sensibilidade**: intercâmbio, margem líquida do rotativo, opex por cartão, custo de
   recompensas, nível de anuidade e multiplicador de churn (0,5×–2,0×).
-- **Gráficos SVG**: lucro por política, curva de lucro × churn com área em gradiente, linha de guardrail +3 pp,
-  tooltips e eixos em pt-BR (`mi`).
+- **Gráficos SVG**: lucro por política, curva de lucro × churn com área em gradiente, marcador da política uniforme
+  atual, lucro-base tracejado quando as premissas mudam, guardrail +3 pp, tooltips e eixos em pt-BR (`mi`).
 - **Evidência estatística**: bootstrap (churn por braço, γ recuperado, lucro por política com IC 95%),
   comparativo observacional × randomizado, piloto estendido, uplift e série mensal.
 - **CLV de 3–7 anos** (default 5): retenção da política ou manual, taxa de desconto, cross-sell, custo de

@@ -599,6 +599,10 @@ table.quant-table tr:last-child td {
 }
 
 /* Chart Container & Tooltip */
+.curve-status {
+  margin: -2px 0 10px;
+}
+
 .chart-box {
   position: relative;
   width: 100%;

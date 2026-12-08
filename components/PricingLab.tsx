@@ -454,6 +454,38 @@ export default function PricingLab({ data }: { data: LabDataset }) {
     return pts;
   }, [data.cells, econ]);
 
+  const baseUniformCurvePoints = useMemo(() => {
+    const baseEcon: EconParams = { ...ECON_PRESETS.base.params, priceSensitivity: 1 };
+    const pts: Array<{ d: number; profitM: number }> = [];
+    for (let d = 0; d <= 30; d += 2.5) {
+      const map: Record<string, number> = {};
+      for (const cell of data.cells) {
+        map[`${cell.segment}__${cell.category}`] = d;
+      }
+      const tot = evaluatePolicyTotals(data.cells, map, baseEcon);
+      pts.push({ d, profitM: tot.profit / 1_000_000 });
+    }
+    return pts;
+  }, [data.cells]);
+
+  const showBaseCurve =
+    isEconModifiedFromBase || Math.abs(econ.priceSensitivity - 1) > 0.001;
+
+  const uniformD = useMemo(() => {
+    const vals = data.cells.map((c) => dMap[`${c.segment}__${c.category}`] ?? 0);
+    if (!vals.length) return null;
+    const first = vals[0];
+    return vals.every((v) => Math.abs(v - first) < 1e-6) ? first : null;
+  }, [data.cells, dMap]);
+
+  const uniformMarker = useMemo(() => {
+    if (uniformD === null) return null;
+    const map: Record<string, number> = {};
+    for (const cell of data.cells) map[`${cell.segment}__${cell.category}`] = uniformD;
+    const tot = evaluatePolicyTotals(data.cells, map, econ);
+    return { d: uniformD, profitM: tot.profit / 1_000_000, churnPct: tot.churn * 100 };
+  }, [data.cells, econ, uniformD]);
+
   const clvComparison = useMemo(() => {
     const keys: Array<Exclude<PresetKey, 'custom'>> = [
       'none',
@@ -587,20 +619,40 @@ export default function PricingLab({ data }: { data: LabDataset }) {
   // SVG dimensions for Uniform Curve
   const cvW = 640;
   const cvH = 240;
-  const pMin = Math.min(22.5, ...uniformCurvePoints.map((p) => p.profitM)) * 0.98;
-  const pMax = Math.max(26.5, ...uniformCurvePoints.map((p) => p.profitM)) * 1.02;
+  const curveX = (idx: number, total: number) => 60 + (idx / (total - 1 || 1)) * 520;
+  const profitValues = [
+    ...uniformCurvePoints.map((p) => p.profitM),
+    ...(showBaseCurve ? baseUniformCurvePoints.map((p) => p.profitM) : []),
+  ];
+  const pMin = Math.min(22.5, ...profitValues) * 0.98;
+  const pMax = Math.max(26.5, ...profitValues) * 1.02;
   const cMin = 0;
   const cMax = Math.max(22, ...uniformCurvePoints.map((p) => p.churnPct)) * 1.08;
 
   const curveCoords = uniformCurvePoints.map((pt, idx) => {
-    const x = 60 + (idx / (uniformCurvePoints.length - 1 || 1)) * 520;
+    const x = curveX(idx, uniformCurvePoints.length);
     const yProfit = 200 - ((pt.profitM - pMin) / (pMax - pMin || 1)) * 180;
     const yChurn = 200 - ((pt.churnPct - cMin) / (cMax - cMin || 1)) * 180;
     return { ...pt, x, yProfit, yChurn };
   });
 
+  const baseCurveCoords = baseUniformCurvePoints.map((pt, idx) => {
+    const x = curveX(idx, baseUniformCurvePoints.length);
+    const yProfit = 200 - ((pt.profitM - pMin) / (pMax - pMin || 1)) * 180;
+    return { ...pt, x, yProfit };
+  });
+
+  const markerCoords = uniformMarker
+    ? {
+        x: 60 + (uniformMarker.d / 30) * 520,
+        yProfit: 200 - ((uniformMarker.profitM - pMin) / (pMax - pMin || 1)) * 180,
+        yChurn: 200 - ((uniformMarker.churnPct - cMin) / (cMax - cMin || 1)) * 180,
+      }
+    : null;
+
   const profitPolyline = curveCoords.map((c) => `${c.x},${c.yProfit}`).join(' ');
   const churnPolyline = curveCoords.map((c) => `${c.x},${c.yChurn}`).join(' ');
+  const baseProfitPolyline = baseCurveCoords.map((c) => `${c.x},${c.yProfit}`).join(' ');
   const profitAreaPath =
     curveCoords.length > 0
       ? `M ${curveCoords[0].x},200 L ${curveCoords
@@ -984,9 +1036,29 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                 <header className="card-head">
                   <div>
                     <h2>Curva de Lucro e Churn (Reajuste Uniforme)</h2>
-                    <p>Eixo X: reajuste uniforme de 0% a 30% sobre as premissas econômicas atuais.</p>
+                    <p>
+                      Eixo X: reajuste uniforme de 0% a 30% (independe dos sliders da matriz). Recalculado com as
+                      premissas atuais;{' '}
+                      {showBaseCurve
+                        ? 'o tracejado cinza mostra o lucro na base inicial.'
+                        : 'altere a economia ou a sensibilidade para comparar com a base inicial.'}
+                    </p>
                   </div>
                 </header>
+
+                {uniformMarker ? (
+                  <p className="hint-text curve-status">
+                    Ponto da política atual (uniforme +
+                    {uniformMarker.d.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%):{' '}
+                    <b style={{ color: '#059669' }}>{formatBRLMillions(uniformMarker.profitM * 1_000_000)}</b> · churn{' '}
+                    <b style={{ color: '#e11d48' }}>{formatPct(uniformMarker.churnPct)}</b>
+                  </p>
+                ) : (
+                  <p className="hint-text curve-status">
+                    Política atual não é uniforme — a curva mostra o cenário uniforme e não responde aos sliders da
+                    matriz.
+                  </p>
+                )}
 
                 <div className="chart-box">
                   {hoveredCurve && (
@@ -1068,6 +1140,16 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                     })()}
 
                     {profitAreaPath && <path d={profitAreaPath} fill="url(#profitAreaGrad)" />}
+                    {showBaseCurve && baseProfitPolyline && (
+                      <polyline
+                        fill="none"
+                        stroke="#94a3b8"
+                        strokeWidth="1.6"
+                        strokeDasharray="4 4"
+                        strokeLinejoin="round"
+                        points={baseProfitPolyline}
+                      />
+                    )}
                     <polyline
                       fill="none"
                       stroke="#059669"
@@ -1108,6 +1190,47 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                         <circle cx={pt.x} cy={pt.yChurn} r="3.2" fill="#e11d48" stroke="#ffffff" strokeWidth="1.2" />
                       </g>
                     ))}
+
+                    {uniformMarker && markerCoords && (
+                      <g pointerEvents="none">
+                        <line
+                          x1={markerCoords.x}
+                          x2={markerCoords.x}
+                          y1={20}
+                          y2={200}
+                          stroke="#94a3b8"
+                          strokeWidth="1"
+                          strokeDasharray="3 3"
+                        />
+                        <text
+                          x={markerCoords.x}
+                          y={14}
+                          textAnchor="middle"
+                          fontSize="10"
+                          fontWeight="700"
+                          fill="#475569"
+                          fontFamily="JetBrains Mono, monospace"
+                        >
+                          +{uniformMarker.d.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%
+                        </text>
+                        <circle
+                          cx={markerCoords.x}
+                          cy={markerCoords.yProfit}
+                          r="4.5"
+                          fill="#059669"
+                          stroke="#ffffff"
+                          strokeWidth="1.5"
+                        />
+                        <circle
+                          cx={markerCoords.x}
+                          cy={markerCoords.yChurn}
+                          r="4.5"
+                          fill="#e11d48"
+                          stroke="#ffffff"
+                          strokeWidth="1.5"
+                        />
+                      </g>
+                    )}
                   </svg>
                 </div>
 
@@ -1118,6 +1241,15 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                   <span className="legend-item">
                     <span className="legend-swatch" style={{ background: '#e11d48' }} /> Churn 12m (eixo direito)
                   </span>
+                  {showBaseCurve && (
+                    <span className="legend-item">
+                      <span
+                        className="legend-swatch"
+                        style={{ background: 'transparent', border: '1.5px dashed #94a3b8', boxSizing: 'border-box' }}
+                      />{' '}
+                      Lucro base (premissas iniciais)
+                    </span>
+                  )}
                   <span className="legend-item">
                     <span className="legend-swatch" style={{ background: '#d97706' }} /> Guardrail +3 pp
                   </span>
