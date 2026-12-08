@@ -109,7 +109,6 @@ export default function PricingLab({ data }: { data: LabDataset }) {
 
   const [hoveredBar, setHoveredBar] = useState<{ label: string; profitM: number; churnPct: number } | null>(null);
   const [hoveredCurve, setHoveredCurve] = useState<{ d: number; profitM: number; churnPct: number } | null>(null);
-  const [copiedJson, setCopiedJson] = useState(false);
 
   useEffect(() => {
     const tab = window.location.hash.replace('#', '');
@@ -390,29 +389,7 @@ export default function PricingLab({ data }: { data: LabDataset }) {
     );
   }
 
-  async function handleCopyScenario() {
-    const payload = {
-      preset: activePreset,
-      econ_preset: econPreset,
-      econ,
-      clv,
-      reajustes_por_celula: dMap,
-      kpis_12m: {
-        lucro_brl: Math.round(currentTotals.profit),
-        delta_lucro_brl: Math.round(currentTotals.profit - baselineTotals.profit),
-        receita_brl: Math.round(currentTotals.revenue),
-        tpv_retido_brl: Math.round(currentTotals.tpvRetained),
-        churn_12m_pct: Number((currentTotals.churn * 100).toFixed(2)),
-      },
-    };
-    try {
-      await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
-      setCopiedJson(true);
-      setTimeout(() => setCopiedJson(false), 2000);
-    } catch {
-      setCopiedJson(false);
-    }
-  }
+
 
   const deltaProfitM = (currentTotals.profit - baselineTotals.profit) / 1_000_000;
   const deltaRevenueM = (currentTotals.revenue - baselineTotals.revenue) / 1_000_000;
@@ -522,7 +499,7 @@ export default function PricingLab({ data }: { data: LabDataset }) {
             </div>
 
             <div className="mini-kpi">
-              <span className="mini-kpi-label">Churn 12 meses</span>
+              <span className="mini-kpi-label">Churn (12M)</span>
               <div className="mini-kpi-main">
                 <span className="mini-kpi-value">{formatPct(currentTotals.churn * 100)}</span>
                 <span
@@ -536,29 +513,12 @@ export default function PricingLab({ data }: { data: LabDataset }) {
               </div>
             </div>
           </div>
-
-          <div className="btn-group">
-            <button type="button" className="btn" onClick={handleCopyScenario}>
-              {copiedJson ? '✓ Cenário copiado' : 'Copiar cenário JSON'}
-            </button>
-            <a className="btn" href="/manual">
-              Manual →
-            </a>
-          </div>
         </div>
       </div>
 
       <main className="workspace">
         <header className="hero-header">
-          <div className="hero-top-row">
-            <div className="badge-group">
-              <span className="badge badge-warn">Base 100% sintética</span>
-              <span className="badge badge-mut tabular-nums">AUC {data.auc.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
-              <span className="badge badge-mut tabular-nums">{formatInt(data.total_cards)} cartões</span>
-              <span className={`badge ${guardrail.breaches.length ? 'badge-rose' : 'badge-pos'}`}>
-                Guardrail +3 pp/célula
-              </span>
-            </div>
+          <div className="hero-top-row" style={{ justifyContent: 'flex-end' }}>
             <span className="hint-text tabular-nums">
               Política ativa: <b>{activePreset === 'custom' ? 'Personalizada' : POLICY_PRESET_LABELS[activePreset]}</b>
             </span>
