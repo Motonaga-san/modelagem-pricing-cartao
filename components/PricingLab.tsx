@@ -822,20 +822,18 @@ export default function PricingLab({ data }: { data: LabDataset }) {
               <section className="card">
                 <header className="card-head">
                   <div>
-                    <h2>Curva de Lucro e Churn (Reajuste Uniforme)</h2>
+                    <h2>Impacto do Reajuste na Rentabilidade e Retenção</h2>
                     <p>
-                      Eixo X: reajuste uniforme de 0% a 30% (independe dos sliders da matriz). Recalculado com as
-                      premissas atuais;{' '}
-                      {showBaseCurve
-                        ? 'o tracejado cinza mostra o lucro na base inicial.'
-                        : 'altere a economia ou a sensibilidade para comparar com a base inicial.'}
+                      Compare diferentes níveis de reajuste uniforme da anuidade, de 0% a 30%, e avalie seus efeitos sobre a
+                      rentabilidade e a retenção de clientes. A linha de referência indica o lucro da carteira no cenário
+                      atual, permitindo comparar os ganhos potenciais de cada estratégia.
                     </p>
                   </div>
                 </header>
 
                 {uniformMarker ? (
                   <p className="hint-text curve-status">
-                    Ponto da política atual (uniforme +
+                    Cenário atual (uniforme +
                     {uniformMarker.d.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%):{' '}
                     <b style={{ color: '#059669' }}>{formatBRLMillions(uniformMarker.profitM * 1_000_000)}</b> · churn{' '}
                     <b style={{ color: '#e11d48' }}>{formatPct(uniformMarker.churnPct)}</b>
