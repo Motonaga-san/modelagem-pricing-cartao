@@ -613,6 +613,16 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                 </div>
               )}
 
+              <div className="callout-banner">
+                <div>
+                  <b>Guia da Matriz & Legenda:</b> As 12 células combinam 4 perfis de comportamento de uso (<b>Viajante</b>:
+                  alta movimentação e TPV; <b>Revolver</b>: saldo rotativo e juros; <b>Baixo uso</b>: baixa atividade e
+                  risco de churn; <b>Transacionador</b>: uso regular de compras) com 3 categorias de cartão e anuidades
+                  base (<b>Gold</b>: R$ 300; <b>Platinum</b>: R$ 600; <b>Black</b>: R$ 1.200). Cada slider define o percentual
+                  de reajuste (0% a 30%) aplicado à anuidade base da célula correspondente.
+                </div>
+              </div>
+
               <div className="range-wrap">
                 <div className="range-top">
                   <span>Aplicar reajuste uniforme a todos os cartões</span>
