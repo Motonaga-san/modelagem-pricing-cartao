@@ -1380,16 +1380,16 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                   return (
                     <g key={frac}>
                       <line x1={64} x2={624} y1={y} y2={y} stroke="#e2e8f0" strokeDasharray="3 3" />
-                       <text
-                         x={58}
-                         y={y + 4}
-                         textAnchor="end"
-                         fontSize="9"
-                         fill="#64748b"
-                         fontFamily="JetBrains Mono, monospace"
-                       >
-                         {formatBRLUnit(val)}
-                       </text>
+                        <text
+                          x={58}
+                          y={y + 4}
+                          textAnchor="end"
+                          fontSize="11.5"
+                          fill="#64748b"
+                          fontFamily="JetBrains Mono, monospace"
+                        >
+                          {formatBRLUnit(val)}
+                        </text>
                     </g>
                   );
                 })}
@@ -1408,14 +1408,14 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                         x={x + rectW / 2}
                         y={y - 6}
                         textAnchor="middle"
-                        fontSize="9"
+                        fontSize="12"
                         fontWeight="700"
                         fill={item.isUser ? '#cc092f' : '#252525'}
                         fontFamily="JetBrains Mono, monospace"
                       >
                         {formatBRLUnit(item.clvCard)}
                       </text>
-                      <text x={x + rectW / 2} y={224} textAnchor="middle" fontSize="9" fill="#334155">
+                      <text x={x + rectW / 2} y={224} textAnchor="middle" fontSize="11.5" fill="#334155" fontWeight="600">
                         {item.label}
                       </text>
                     </g>
