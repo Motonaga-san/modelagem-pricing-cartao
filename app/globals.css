@@ -464,13 +464,13 @@ input[type="number"] {
 .grid-table .left,
 .grid-table td.left {
   text-align: left;
-  font-weight: 600;
+  font-weight: 500;
   color: #303236;
   white-space: normal;
 }
 
-.grid-table td.left {
-  font-weight: 500;
+.grid-table td.left:first-child {
+  font-weight: 700;
 }
 
 .cell-slider {
