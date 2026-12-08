@@ -7,7 +7,7 @@ o efeito em **receita, lucro, TPV e churn** em 12 meses.
 > ⚠️ Dados sintéticos. Resultados demonstram metodologia e comportamento do gerador; **não** são recomendação
 > comercial para carteira real. Ver "Limitações".
 
-**Site:** https://modelagem-pricing-cartao.vercel.app · **Repo:** https://github.com/Motonaga-san/modelagem-pricing-cartao
+**Site:** https://modelagem-pricing-cartao.vercel.app · **Manual:** https://modelagem-pricing-cartao.vercel.app/manual · **Repo:** https://github.com/Motonaga-san/modelagem-pricing-cartao
 
 ## O que a página faz
 

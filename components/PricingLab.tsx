@@ -184,6 +184,9 @@ function Lab({ data }: { data: LabData }) {
           <Badge tone="warn">Base 100% sintética</Badge>
           <Badge tone="mut">AUC {num(data.meta.auc, 2)}</Badge>
           <Badge tone="mut">{brl0(data.meta.n_cards)} cartões</Badge>
+          <a className="btn hero-link" href="/manual">
+            Manual das variáveis →
+          </a>
         </div>
         <h1>Modelagem &amp; Pricing de Cartão</h1>
         <p className="sub">
@@ -752,6 +755,7 @@ function Lab({ data }: { data: LabData }) {
         </p>
         <p className="small">
           Site: <a href={LIVE_URL} target="_blank" rel="noreferrer">{LIVE_URL.replace("https://", "")}</a>
+          {" · "}Manual: <a href="/manual">/manual</a>
           {" · "}Repositório: <a href={REPO_URL} target="_blank" rel="noreferrer">{REPO_URL.replace("https://", "")}</a>
           {" · "}Dados: <code>public/lab_data.json</code> · Pipeline: <code>scripts/export_lab_data.py</code>
         </p>
