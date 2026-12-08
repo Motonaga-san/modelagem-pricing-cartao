@@ -343,15 +343,17 @@ body {
 
 .card-head h2 {
   margin: 0;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.015em;
+  color: var(--text-primary);
 }
 
 .card-head p {
   margin: 4px 0 0;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-muted);
+  line-height: 1.5;
 }
 
 .grid-2 {
@@ -475,13 +477,13 @@ input[type='range'].quant-slider::-webkit-slider-thumb:hover {
 table.quant-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 table.quant-table th {
   background: var(--bg-subtle);
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
