@@ -18,6 +18,7 @@ import { Badge, Card, Delta, NumberField, Slider, Stat } from "./ui";
 import { BarChart, LineChart } from "./charts";
 
 const REPO_URL = "https://github.com/Motonaga-san/modelagem-pricing-cartao";
+const LIVE_URL = "https://modelagem-pricing-cartao.vercel.app";
 const PALETTE = ["#1f6b4f", "#c98a1b", "#b4432f", "#4a6fa5", "#7a5ea8", "#2f8f83"];
 
 const range = (a: number, b: number, step: number) => {
@@ -750,7 +751,8 @@ function Lab({ data }: { data: LabData }) {
           controlado.
         </p>
         <p className="small">
-          Repositório: <a href={REPO_URL} target="_blank" rel="noreferrer">{REPO_URL.replace("https://", "")}</a>
+          Site: <a href={LIVE_URL} target="_blank" rel="noreferrer">{LIVE_URL.replace("https://", "")}</a>
+          {" · "}Repositório: <a href={REPO_URL} target="_blank" rel="noreferrer">{REPO_URL.replace("https://", "")}</a>
           {" · "}Dados: <code>public/lab_data.json</code> · Pipeline: <code>scripts/export_lab_data.py</code>
         </p>
       </footer>
