@@ -530,11 +530,10 @@ export default function PricingLab({ data }: { data: LabDataset }) {
 
           <div className="callout-banner">
             <div>
-              <b>Nota metodológica:</b> A política <b>Segmentada (churn +3pp máx.)</b> limita cada célula a +3 pp de
-              churn incremental. Na matriz, o painel de guardrail conta violações <b>por célula</b>; na curva uniforme, a
-              linha tracejada representa um teto <b>agregado</b> de +3 pp da carteira — são critérios distintos. Todos os
-              números são sintéticos e servem para validação de método e cenários antes de dados internos e piloto
-              controlado.
+              <b>Nota metodológica:</b> A estratégia de precificação segmentada considera um limite de tolerância de até 3
+              pontos percentuais de churn incremental por segmento, enquanto a estratégia uniforme considera esse limite
+              para a carteira como um todo. Os resultados são baseados em dados sintéticos e têm finalidade
+              demonstrativa, devendo ser validados com dados reais e pilotos controlados antes de sua aplicação.
             </div>
           </div>
         </header>
