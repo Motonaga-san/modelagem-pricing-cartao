@@ -584,8 +584,11 @@ export default function PricingLab({ data }: { data: LabDataset }) {
             <section className="card">
               <header className="card-head">
                 <div>
-                  <h2>Matriz de Reajuste por Segmento × Categoria</h2>
-                  <p>Faixa de 0% a 30% (suporte do piloto randomizado). As linhas calculam o efeito em tempo real.</p>
+                  <h2>Estratégia de Reajuste da Anuidade</h2>
+                  <p>
+                    Defina os percentuais de reajuste por perfil de cliente e categoria de cartão. Explore cenários de 0% a
+                    30% e acompanhe, em tempo real, os impactos sobre receita, retenção e rentabilidade da carteira.
+                  </p>
                 </div>
                 <div className="btn-group">
                   {(Object.keys(POLICY_PRESET_LABELS) as PresetKey[]).map((key) => (
