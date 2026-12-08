@@ -647,9 +647,9 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                     <tr>
                       <th>Segmento</th>
                       <th>Cartões</th>
-                      <th>Gold (Base R$ 300)</th>
-                      <th>Platinum (Base R$ 600)</th>
-                      <th>Black (Base R$ 1.200)</th>
+                      <th>Gold</th>
+                      <th>Platinum</th>
+                      <th>Black</th>
                       <th>Churn</th>
                       <th>Δ Lucro</th>
                     </tr>
