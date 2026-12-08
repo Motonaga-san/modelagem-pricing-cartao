@@ -1,40 +1,48 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 :root {
-  --bg-canvas: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --bbi-red: #cc092f;
+  --bbi-red-dark: #a80727;
+  --bbi-ink: #252525;
+  --bbi-muted: #6d7178;
+  --bbi-canvas: #f4f4f4;
+  --bbi-surface: #ffffff;
+  --bbi-line: #e5e6e8;
 
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+  --bg-canvas: var(--bbi-canvas);
+  --bg-surface: var(--bbi-surface);
+  --bg-subtle: #f6f6f6;
+  --border-subtle: var(--bbi-line);
+  --border-strong: #d9dadd;
 
-  --accent-emerald: #059669;
-  --accent-emerald-soft: #ecfdf5;
-  --accent-emerald-border: #a7f3d0;
+  --text-primary: var(--bbi-ink);
+  --text-secondary: #45484c;
+  --text-muted: var(--bbi-muted);
 
-  --accent-rose: #e11d48;
-  --accent-rose-soft: #fff1f2;
-  --accent-rose-border: #fecdd3;
+  --accent-emerald: #28734f;
+  --accent-emerald-soft: #edf5f0;
+  --accent-emerald-border: #d8e8dd;
 
-  --accent-amber: #d97706;
-  --accent-amber-soft: #fffbeb;
-  --accent-amber-border: #fde68a;
+  --accent-rose: var(--bbi-red);
+  --accent-rose-soft: #fbeef1;
+  --accent-rose-border: #f1d8df;
 
-  --accent-indigo: #4f46e5;
-  --accent-indigo-soft: #eef2ff;
+  --accent-amber: #8c4d14;
+  --accent-amber-soft: #fff4e8;
+  --accent-amber-border: #f2dfc8;
 
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --accent-indigo: var(--bbi-red);
+  --accent-indigo-soft: #fbeef1;
+
+  --font-sans: Arial, Helvetica, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 3px;
 
-  --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
-  --shadow-float: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+  --shadow-card: 0 3px 16px rgba(20, 20, 20, 0.045);
+  --shadow-float: 0 10px 25px -5px rgba(20, 20, 20, 0.12);
 }
 
 *,
@@ -171,6 +179,7 @@ body {
 .hero-header {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  border-left: 5px solid var(--bbi-red);
   border-radius: var(--radius-lg);
   padding: 24px;
   box-shadow: var(--shadow-card);
@@ -382,8 +391,8 @@ body {
 }
 
 .btn.is-active {
-  background: var(--text-primary);
-  border-color: var(--text-primary);
+  background: var(--bbi-red);
+  border-color: var(--bbi-red);
   color: #ffffff;
 }
 
