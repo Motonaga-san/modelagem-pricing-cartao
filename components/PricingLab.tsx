@@ -1200,8 +1200,13 @@ export default function PricingLab({ data }: { data: LabDataset }) {
           <section className="card">
             <header className="card-head">
               <div>
-                <h2>CLV de Longo Prazo (Cenário Intertemporal)</h2>
-                <p>Capitaliza margem recorrente, cross-sell e taxa de desconto, subtraindo custo de reposição.</p>
+                  <h2>Valor do Cliente no Longo Prazo (CLV)</h2>
+                  <p>
+                    Projete o valor econômico da carteira ao longo do tempo, considerando margens recorrentes,
+                    oportunidades de vendas adicionais (cross-sell), custo de capital e despesas de aquisição e reposição de
+                    clientes. Avalie como as estratégias de precificação influenciam a geração de valor sustentável no longo
+                    prazo.
+                  </p>
               </div>
               <div className="btn-group">
                 <button

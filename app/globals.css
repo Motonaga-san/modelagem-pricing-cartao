@@ -251,6 +251,7 @@ body {
   line-height: 1.55;
   color: var(--text-secondary);
   max-width: 100%;
+  text-align: justify;
 }
 
 .callout-banner {
@@ -265,6 +266,7 @@ body {
   font-size: 13px;
   line-height: 1.5;
   color: var(--text-secondary);
+  text-align: justify;
 }
 
 /* Navigation Tabs */
