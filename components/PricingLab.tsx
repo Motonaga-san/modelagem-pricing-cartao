@@ -1228,10 +1228,12 @@ export default function PricingLab({ data }: { data: LabDataset }) {
 
             <div className="scenario-bar">
               <div>
-                <span className="scenario-label">Cenários de robustez (CLV)</span>
+                <span className="scenario-label">Análise de Cenários e Sustentabilidade dos Resultados</span>
                 <p className="hint-text">
-                  Conservador / Base / Otimista: desconto, cross-sell, reposição e stress de retenção — usado para
-                  verificar se a política recomendada continua vencedora.
+                  Compare cenários conservador, base e otimista, considerando diferentes premissas de custo de capital,
+                  oportunidades de cross-sell, reposição de clientes e retenção. Avalie se a estratégia de precificação
+                  mantém sua atratividade e geração de valor mesmo diante de condições econômicas e comportamentais menos
+                  favoráveis.
                 </p>
               </div>
               <div className="btn-group">
