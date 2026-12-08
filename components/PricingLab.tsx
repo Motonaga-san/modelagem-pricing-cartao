@@ -518,17 +518,14 @@ export default function PricingLab({ data }: { data: LabDataset }) {
 
       <main className="workspace">
         <header className="hero-header">
-          <div className="hero-top-row" style={{ justifyContent: 'flex-end' }}>
-            <span className="hint-text tabular-nums">
-              Política ativa: <b>{activePreset === 'custom' ? 'Personalizada' : POLICY_PRESET_LABELS[activePreset]}</b>
-            </span>
-          </div>
-
           <h1 className="hero-title">Modelagem & Pricing de Cartão</h1>
           <p className="hero-sub">
-            Laboratório interativo de decisão de anuidade sobre base sintética: avalie o trade-off entre receita de
-            anuidade, churn incremental, economia unitária (intercâmbio, rotativo, recompensas e opex) e CLV de longo
-            prazo.
+            <b>Cockpit interativo de decisão e otimização de pricing de anuidades de cartões de crédito</b>, desenvolvido
+            sobre uma base sintética de 40 mil cartões. Simule cenários de reajuste e avalie seus impactos sobre receita,
+            churn incremental, rentabilidade unitária e Customer Lifetime Value (CLV), integrando receitas de anuidade,
+            intercâmbio e crédito rotativo aos custos de recompensas e OPEX. Uma ferramenta de apoio à decisão para
+            quantificar trade-offs, identificar pontos ótimos de precificação e maximizar o valor econômico da carteira no
+            longo prazo.
           </p>
 
           <div className="callout-banner">
