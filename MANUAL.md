@@ -23,20 +23,51 @@ A página permite mexer nas duas partes dessa equação: **(a) a resposta compor
 
 ---
 
-## 2. Mapa da página (o que cada seção responde)
+## 2. Mapa da página (o que cada aba responde)
 
-| Seção | Pergunta que responde |
+A página é um **cockpit com barra fixa de KPIs** e quatro abas, com deep links (`#clv`, `#evidence`, `#sources`).
+O botão **Copiar cenário JSON** exporta a política e a economia vigentes.
+
+**Barra fixa (presente em todas as abas)**
+
+| Elemento | Pergunta que responde |
 |---|---|
-| KPIs (topo) | Qual o lucro/receita/TPV/churn da minha política *agora* e quanto muda vs. sem reajuste? |
-| Sua política de reajuste | Quanto estou reajustando em cada segmento × categoria? |
-| Lucro por política | Como minha simulação se compara aos presets de referência? |
-| Curva de lucro e churn | O que aconteceria se eu aplicasse um reajuste **uniforme** de 0% a 30%? |
-| Parâmetros econômicos | Quanto do lucro vem de intercâmbio, rotativo, recompensas, opex e anuidade? Como o ranking muda se eu errar a premissa? |
+| KPIs sticky | Qual o lucro/receita/TPV/churn da minha política *agora* e quanto muda vs. sem reajuste? |
+| Ações do topo | Como copiar o cenário para análise externa ou abrir o manual? |
+
+**Aba Simulador & Políticas**
+
+| Elemento | Pergunta que responde |
+|---|---|
+| Matriz de reajuste (heatmap) | Quanto estou reajustando em cada segmento × categoria e qual o risco de churn? |
+| Presets | Como minha simulação se compara às referências? Presets otimizados avisam quando a economia base muda. |
+| Lucro por política | Qual o lucro e o churn de cada preset vs. a minha política? |
+| Curva de lucro e churn | O que aconteceria com um reajuste **uniforme** de 0% a 30%? Onde está o guardrail de +3 pp? |
+| Parâmetros econômicos e sensibilidade | Quanto do lucro vem de intercâmbio, rotativo, recompensas, opex e anuidade? Como o ranking muda se eu errar a premissa? |
+
+**Aba CLV de Longo Prazo (3–7 anos)**
+
+| Elemento | Pergunta que responde |
+|---|---|
+| CLV por política | Qual o valor de longo prazo e o ranking muda com retenção, desconto, cross-sell e horizonte? |
+
+**Aba Evidência Estatística**
+
+| Elemento | Pergunta que responde |
+|---|---|
 | Elasticidade por perfil | Quais perfis suportam mais reajuste antes de perder retenção? |
 | Causalidade × observacional | Por que uma base observacional "ingênua" distorce a leitura da elasticidade? |
-| Evidência estatística | Qual a incerteza amostral (bootstrap), se o γ foi recuperado, e os limites do piloto estendido/uplift? |
-| CLV de 5 anos | Qual o valor de longo prazo, e o ranking de políticas muda com retenção/desconto/cross-sell? |
-| Parâmetros e fontes | O que é fonte pública, benchmark ou hipótese? |
+| Churn por braço (IC 95%) | Qual a incerteza amostral do churn em cada braço do piloto? |
+| Recuperação do γ | O modelo estrutural recupera o γ verdadeiro dentro do IC? |
+| Lucro por política (bootstrap) | Qual a incerteza do lucro de cada política? |
+| Piloto estendido (40–50%) | Quais os limites da extrapolação para braços fora do suporte? |
+| Uplift e série mensal | O que o modelo individual e a base temporal ilustram — e o que **não** provam? |
+
+**Aba Parâmetros & Fontes**
+
+| Elemento | Pergunta que responde |
+|---|---|
+| Tabela de parâmetros | O que é fonte pública, benchmark ou hipótese? |
 
 ---
 
@@ -190,7 +221,7 @@ Onde `escala = retained_ajustado / retained_modelo` propaga a retenção a todos
 
 - **Churn por braço (IC 95%)** — bootstrap percentil do churn em cada braço do piloto. Mostra a incerteza amostral da resposta.
 - **Elasticidade por perfil** — elasticidade-preço da retenção (arco 0→20%): `%Δretenção / %Δpreço`. Valores de menor magnitude = perfil tolerante.
-- **Recuperação do γ** — o modelo estrutural (dose não linear + interação por categoria) recupera o γ verdadeiro dentro do IC? "✓" indica validação interna bem-sucedida.
+- **Recuperação do γ** — o modelo estrutural (dose não linear + interação por categoria) recupera o γ verdadeiro dentro do IC? "OK" indica validação interna bem-sucedida.
 - **Lucro por política (IC 95%)** — bootstrap em nível de cliente, condicionado ao gerador.
 - **Causalidade × observacional** — coeficiente "ingênuo" de uma base observacional (com seleção) vs. o coeficiente ajustado do piloto randomizado. A diferença **demonstra viés de seleção**; não é uma estimativa do viés de um banco real.
 - **Piloto estendido (40–50%)** — braços simulados para Viajante/Revolver/Transacionador. **Extrapolação** da função do gerador; serve para testar código e explorar cenários, não como evidência.
@@ -212,7 +243,7 @@ Defina antes de mexer em sliders:
 
 ### Passo 1 — Estabelecer o baseline e ler a decomposição
 1. Deixe **Sem reajuste** e a economia **Base**.
-2. Anote os quatro KPIs e a linha "Receita de intercâmbio / rotativo / recompensas / opex / anuidade".
+2. Anote os quatro KPIs e os chips de decomposição (intercâmbio / rotativo / recompensas / opex / anuidade).
 3. Pergunte: **quanto do lucro vem de anuidade vs. intercâmbio vs. rotativo?** Isso diz qual alavanca importa. Em carteiras transacionais, intercâmbio domina; em carteiras com rotativo alto, a margem financeira domina.
 
 ### Passo 2 — Sensibilidade econômica (qual premissa manda?)
@@ -242,7 +273,7 @@ Objetivo: escolher uma política **robusta**, não a que só vence no ponto esti
 Regra prática: prefira o ponto onde o **lucro marginal por pp adicional de churn** começa a cair. O guardrail formaliza isso.
 
 ### Passo 5 — Valor de longo prazo (CLV)
-1. No cartão de CLV, fixe um cenário realista (ex.: desconto 12%, cross-sell R$60, reposição R$150, horizonte 5).
+1. Na aba **CLV de Longo Prazo (3–7 anos)**, fixe um cenário realista (ex.: desconto 12%, cross-sell R$60, reposição R$150, horizonte 5).
 2. Compare o **CLV/cartão** entre políticas.
 3. Teste retenção manual (ex.: 88%, 92%, 96%) e veja se o **ranking inverte**.
 4. Pergunte: a política que maximiza lucro de 12 meses continua vencendo em CLV? Se não, o guardrail tende a ganhar relevância.
@@ -287,7 +318,7 @@ Registre: premissas usadas (e fontes), política escolhida, métricas, sensibili
 
 ### Exemplo D — CLV inverte o ranking
 - Com desconto 12%, cross-sell R$60/ano e reposição R$150, a política **segmentada com limite de +3 pp** tende a superar a **segmentada irrestrita** em CLV/cartão (≈ R$ 2.029/cartão no cenário do relatório).
-- Leitura: menos churn no ano 1 compõe ao longo de 5 anos. O ranking depende do cenário — teste.
+- Leitura: menos churn no ano 1 compõe ao longo do horizonte (5 anos no default). O ranking depende do cenário — teste.
 
 ---
 
@@ -330,8 +361,9 @@ Registre: premissas usadas (e fontes), política escolhida, métricas, sensibili
 
 ## 9. Onde olhar no código e nos dados
 
-- `lib/model.ts` — fórmulas de recálculo (interpolação, células, política, CLV).
-- `components/PricingLab.tsx` — controles, presets, KPIs, gráficos e painéis.
+- `lib/model.ts` — referência canônica das fórmulas (interpolação, células, política, CLV); o cockpit espelha.
+- `lib/labDataset.ts` — adaptador de `public/lab_data.json` para as props do cockpit (curvas, presets, evidência).
+- `components/PricingLab.tsx` — cockpit autocontido: barra sticky, abas, matriz heatmap, gráficos SVG e export JSON.
 - `public/lab_data.json` — dataset que o site carrega (células decompostas, políticas, evidência, fontes).
 - `scripts/export_lab_data.py` — como o dataset é derivado das curvas do pipeline.
 - `scripts/validate_numbers.py` — reconstrução dos números de referência (base R$ 22,97 mi; +3pp R$ 25,83 mi).

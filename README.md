@@ -11,23 +11,29 @@ o efeito em **receita, lucro, TPV e churn** em 12 meses.
 
 ## O que a página faz
 
-- **Política de reajuste** por segmento × categoria (Viajante, Revolver, Baixo uso, Transacionador × Gold,
-  Platinum, Black), de 0% a 30% (suporte do piloto). Presets: sem reajuste, uniforme +10/+20/+30%, segmentada ótima
-  e segmentada com guardrail de churn +3 pp.
-- **Parâmetros econômicos** ajustáveis: intercâmbio, margem líquida do rotativo, opex por cartão, custo de
-  recompensas e nível de anuidade. O lucro de todas as políticas é recalculado no navegador.
-- **Sensibilidade ao preço**: multiplicador do churn incremental (0,5×–2,0×) sobre o modelo de churn do piloto.
-- **KPIs e gráficos**: lucro/receita/TPV/churn com delta vs. sem reajuste; lucro por política; curvas de
-  lucro e churn vs. reajuste uniforme; elasticidade por perfil de uso.
-- **Evidência estatística**: intervalos bootstrap (churn por braço, γ recuperado, lucro por política),
+- **Cockpit com KPIs fixos**: barra sticky com lucro, receita, TPV retido e churn, com delta vs. sem reajuste e
+  atualização ao vivo; botão para copiar o cenário (JSON) e acesso ao manual.
+- **Abas temáticas**: *Simulador & Políticas*, *CLV de Longo Prazo* (3–7 anos), *Evidência Estatística* e
+  *Parâmetros & Fontes*, com deep links (`#clv`, `#evidence`, `#sources`).
+- **Matriz de reajuste** segmento × categoria (Viajante, Revolver, Baixo uso, Transacionador × Gold, Platinum,
+  Black), de 0% a 30%, com heatmap de risco (verde/âmbar/rosa), sliders estilizados e presets: sem reajuste,
+  uniforme +10/+20/+30%, segmentada ótima e segmentada com guardrail de churn +3 pp. Presets otimizados exibem
+  aviso quando a economia base muda.
+- **Parâmetros econômicos e sensibilidade**: intercâmbio, margem líquida do rotativo, opex por cartão, custo de
+  recompensas, nível de anuidade e multiplicador de churn (0,5×–2,0×).
+- **Gráficos SVG**: lucro por política, curva de lucro × churn com área em gradiente, linha de guardrail +3 pp,
+  tooltips e eixos em pt-BR (`mi`).
+- **Evidência estatística**: bootstrap (churn por braço, γ recuperado, lucro por política com IC 95%),
   comparativo observacional × randomizado, piloto estendido, uplift e série mensal.
-- **CLV de 5 anos**: retenção da política (ou manual), taxa de desconto, cross-sell, custo de reposição e horizonte.
+- **CLV de 3–7 anos** (default 5): retenção da política ou manual, taxa de desconto, cross-sell, custo de
+  reposição e horizonte.
 - **Parâmetros e fontes**: separação explícita entre fonte pública (BCB, IBGE, Itaú), benchmark e hipótese.
 
 ## Stack
 
 - **Next.js 16** (App Router) + **React 19** + TypeScript.
-- CSS próprio (sem dependências de UI), gráficos em SVG.
+- CSS próprio (sem dependências de UI), gráficos em SVG; **Plus Jakarta Sans** + **JetBrains Mono**
+  (`font-variant-numeric: tabular-nums`) no visual "Executive Quant".
 - **Deploy:** Vercel. **Repo:** GitHub. **Supabase:** opcional (o app usa `public/lab_data.json` por padrão).
 - Node 20+.
 
@@ -44,7 +50,9 @@ pipeline sintético original (`scripts/source-data/segment_curves.csv`):
 | `revolve` | `(exp_other_rev − tpv·TIC) / (rotativo_net·12)` — saldo rotativo retido |
 | `rewards` | `exp_cost − retained·opex` — custo de recompensas retido |
 
-No navegador (`lib/model.ts`), para a política escolhida:
+A fórmula canônica está em `lib/model.ts`. O cockpit (`components/PricingLab.tsx`) espelha essas mesmas fórmulas
+e recebe as curvas completas de cada célula via `lib/labDataset.ts`, que converte `public/lab_data.json` no formato
+do componente.
 
 ```
 receita = fee_base·feeMult·(1+d/100) + tpv·intercâmbio + revolve·rotativo_net·12
@@ -54,15 +62,16 @@ churn   = churn_base + sensibilidade·(churn_modelo(d) − churn_base)
 ```
 
 A validação de fumaça (`scripts/validate_numbers.py`) reconstrói os números de referência do relatório:
-base R$ 22,97 mi e segmentada +3 pp R$ 25,83 mi (desvio < 0,05%).
+base R$ 22,97 mi e segmentada +3 pp R$ 25,83 mi (desvio < 0,05%). O adaptador injeta as curvas completas, então
+KPIs, presets e a curva do cockpit usam exatamente a mesma economia validada.
 
 ## Estrutura
 
 ```
-app/                 layout, página e estilos globais
-components/          PricingLab (interativo), charts (SVG), ui (primitivos)
-lib/                 types, model (recálculo), format
-public/lab_data.json dataset pronto para o front-end
+app/                 layout, página (SSG), manual e estilos globais
+components/          PricingLab.tsx (cockpit interativo autocontido)
+lib/                 labDataset (adaptador JSON→props), model/types/format (referência canônica)
+public/lab_data.json dataset validado consumido pelo site
 scripts/
   export_lab_data.py gera public/lab_data.json a partir de source-data/
   validate_numbers.py confere os números contra o relatório
@@ -100,8 +109,8 @@ npx vercel@latest --prod --yes
 ```
 
 Supabase (opcional): execute `sql/lab_schema.sql` no SQL Editor, importe as células e, se quiser ler do banco,
-estenda `components/PricingLab.tsx` para buscar `lab_cells` em vez de `public/lab_data.json` (a estrutura e as
-fórmulas são as mesmas).
+estenda `app/page.tsx`/`lib/labDataset.ts` para montar o `LabDataset` a partir de `lab_cells` (o formato do
+componente e as fórmulas permanecem os mesmos).
 
 ## Parâmetros e fontes
 
