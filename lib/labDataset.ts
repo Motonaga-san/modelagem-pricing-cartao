@@ -1,9 +1,71 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { CellData, CategoryName, LabDataset, SegmentName } from "@/components/PricingLab";
+import type { CategoryName, CellData, PresetKey, SegmentName } from "./pricingModel";
 
-type PresetKeySafe = "none" | "unif10" | "unif20" | "unif30" | "seg_opt" | "seg_guardrail";
+type PresetKeySafe = PresetKey;
 type Nature = "fonte" | "referência" | "benchmark" | "hipótese";
+
+export interface LabDataset {
+  total_cards: number;
+  auc: number;
+  cells: CellData[];
+  elasticity: Array<{
+    profile: SegmentName;
+    churn_base: number;
+    churn_20: number;
+    elasticity: number;
+    gamma_true: number;
+  }>;
+  causal_vs_obs: {
+    naive_coef: number;
+    rct_coef: number;
+  };
+  arm_churn: Array<{
+    arm: string;
+    n: number;
+    churn: number;
+    ci_low: number;
+    ci_high: number;
+  }>;
+  gamma_recovery: Array<{
+    segment: SegmentName;
+    gamma_true: number;
+    gamma_est: number;
+    ci_low: number;
+    ci_high: number;
+    ok: boolean;
+  }>;
+  policy_ci: Array<{
+    policy: string;
+    profit_m: number;
+    ci_low_m: number;
+    ci_high_m: number;
+  }>;
+  extended_pilot: Array<{
+    segment: SegmentName;
+    arm: string;
+    n: number;
+    churn: number;
+  }>;
+  monthly_panel_summary: {
+    cards: number;
+    months: number;
+    rows: number;
+    auc: number;
+  };
+  uplift_summary: {
+    clients: number;
+    mean_effect: number;
+    p10: number;
+    p90: number;
+  };
+  sources: Array<{
+    param: string;
+    value: string;
+    source: string;
+    nature: "fonte" | "referência" | "benchmark" | "hipótese";
+  }>;
+}
 
 type RawPoint = {
   d: number;

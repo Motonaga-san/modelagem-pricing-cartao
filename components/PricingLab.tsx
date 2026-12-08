@@ -1,110 +1,30 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
+import type { LabDataset } from '@/lib/labDataset';
+import {
+  CLV_SCENARIOS,
+  MAX_CELL_GUARDRAIL_PP,
+  cellKey,
+  computeClvPerCard,
+  effectiveClvRetention,
+  evaluateCell,
+  evaluatePolicyTotals,
+  guardrailReport,
+  interpolateSeries,
+  zeroPolicy,
+  type CategoryName,
+  type CellData,
+  type ClvParams,
+  type ClvScenarioKey,
+  type EconParams,
+  type PresetKey,
+  type SegmentName,
+} from '@/lib/pricingModel';
 
-export type SegmentName = 'Viajante' | 'Revolver' | 'Baixo uso' | 'Transacionador';
-export type CategoryName = 'Gold' | 'Platinum' | 'Black';
-export type PresetKey = 'none' | 'unif10' | 'unif20' | 'unif30' | 'seg_opt' | 'seg_guardrail' | 'custom';
+export type PresetSelection = PresetKey | 'custom';
 export type EconPresetKey = 'base' | 'conservative' | 'stress';
 export type ActiveTab = 'simulator' | 'clv' | 'evidence' | 'sources';
-
-export interface CellData {
-  segment: SegmentName;
-  category: CategoryName;
-  n_cards: number;
-  fee_base: number;
-  tpv_base: number;
-  revolving_balance_base: number;
-  rewards_base: number;
-  churn_base: number;
-  curve_d: number[];
-  curve_churn: number[];
-  curve_fee?: number[];
-  curve_tpv?: number[];
-  curve_revolve?: number[];
-  curve_rewards?: number[];
-  preset_d: Record<'none' | 'unif10' | 'unif20' | 'unif30' | 'seg_opt' | 'seg_guardrail', number>;
-}
-
-export interface EconParams {
-  interchange: number; // % do TPV (ex: 1.71)
-  revolvingMargin: number; // % a.m. (ex: 1.0)
-  opexPerCard: number; // R$/ano (ex: 180)
-  rewardsMultiplier: number; // % do custo base (ex: 100)
-  feeLevel: number; // % da anuidade base (ex: 100)
-  priceSensitivity: number; // multiplicador de churn incremental (0.5 a 2.0)
-}
-
-export interface ClvParams {
-  mode: 'policy' | 'manual';
-  manualRetention: number; // % (60 a 99)
-  discountRate: number; // % a.a. (6 a 18)
-  crossSellMargin: number; // R$/ano (0 a 120)
-  replacementCost: number; // R$ (0 a 300)
-  horizonYears: number; // anos (3 a 7)
-}
-
-export interface LabDataset {
-  total_cards: number;
-  auc: number;
-  cells: CellData[];
-  elasticity: Array<{
-    profile: SegmentName;
-    churn_base: number;
-    churn_20: number;
-    elasticity: number;
-    gamma_true: number;
-  }>;
-  causal_vs_obs: {
-    naive_coef: number;
-    rct_coef: number;
-  };
-  arm_churn: Array<{
-    arm: string;
-    n: number;
-    churn: number;
-    ci_low: number;
-    ci_high: number;
-  }>;
-  gamma_recovery: Array<{
-    segment: SegmentName;
-    gamma_true: number;
-    gamma_est: number;
-    ci_low: number;
-    ci_high: number;
-    ok: boolean;
-  }>;
-  policy_ci: Array<{
-    policy: string;
-    profit_m: number;
-    ci_low_m: number;
-    ci_high_m: number;
-  }>;
-  extended_pilot: Array<{
-    segment: SegmentName;
-    arm: string;
-    n: number;
-    churn: number;
-  }>;
-  monthly_panel_summary: {
-    cards: number;
-    months: number;
-    rows: number;
-    auc: number;
-  };
-  uplift_summary: {
-    clients: number;
-    mean_effect: number;
-    p10: number;
-    p90: number;
-  };
-  sources: Array<{
-    param: string;
-    value: string;
-    source: string;
-    nature: 'fonte' | 'referência' | 'benchmark' | 'hipótese';
-  }>;
-}
 
 const SEGMENTS: SegmentName[] = ['Viajante', 'Revolver', 'Baixo uso', 'Transacionador'];
 const CATEGORIES: CategoryName[] = ['Gold', 'Platinum', 'Black'];
@@ -124,7 +44,7 @@ const ECON_PRESETS: Record<EconPresetKey, { label: string; params: Omit<EconPara
   },
 };
 
-const POLICY_PRESET_LABELS: Record<Exclude<PresetKey, 'custom'>, string> = {
+const POLICY_PRESET_LABELS: Record<PresetKey, string> = {
   none: 'Sem reajuste',
   unif10: 'Unif. +10%',
   unif20: 'Unif. +20%',
@@ -132,6 +52,8 @@ const POLICY_PRESET_LABELS: Record<Exclude<PresetKey, 'custom'>, string> = {
   seg_opt: 'Seg. ótima',
   seg_guardrail: 'Seg. +3pp',
 };
+
+const PRESET_KEYS: PresetKey[] = ['none', 'unif10', 'unif20', 'unif30', 'seg_opt', 'seg_guardrail'];
 
 function formatInt(value: number): string {
   return Math.round(value).toLocaleString('pt-BR');
@@ -156,150 +78,6 @@ function formatPct(value: number, decimals = 2): string {
   })}%`;
 }
 
-function interpolateChurn(cell: CellData, d: number): number {
-  const xs = cell.curve_d;
-  const ys = cell.curve_churn;
-  if (!xs.length || d <= xs[0]) return ys[0] ?? cell.churn_base;
-  if (d >= xs[xs.length - 1]) return ys[ys.length - 1] ?? cell.churn_base;
-
-  for (let i = 0; i < xs.length - 1; i++) {
-    if (d >= xs[i] && d <= xs[i + 1]) {
-      const span = xs[i + 1] - xs[i] || 1;
-      const t = (d - xs[i]) / span;
-      return ys[i] + t * (ys[i + 1] - ys[i]);
-    }
-  }
-  return cell.churn_base;
-}
-
-function interpolateSeries(xs: number[], ys: number[], d: number): number {
-  if (!xs.length || !ys.length) return 0;
-  if (d <= xs[0]) return ys[0] ?? 0;
-  if (d >= xs[xs.length - 1]) return ys[ys.length - 1] ?? 0;
-
-  for (let i = 0; i < xs.length - 1; i++) {
-    if (d >= xs[i] && d <= xs[i + 1]) {
-      const span = xs[i + 1] - xs[i] || 1;
-      const t = (d - xs[i]) / span;
-      return ys[i] + t * (ys[i + 1] - ys[i]);
-    }
-  }
-  return ys[ys.length - 1] ?? 0;
-}
-
-function evaluateCell(cell: CellData, d: number, econ: EconParams) {
-  const baseChurn = cell.churn_base;
-  const modelChurn = interpolateChurn(cell, d);
-  const adjustedChurn = Math.min(
-    0.99,
-    Math.max(0, baseChurn + econ.priceSensitivity * (modelChurn - baseChurn))
-  );
-
-  const retainedModel = cell.n_cards * (1 - modelChurn);
-  const retained = cell.n_cards * (1 - adjustedChurn);
-  const scale = retainedModel > 1e-9 ? retained / retainedModel : 0;
-
-  const feeModel = cell.curve_fee
-    ? interpolateSeries(cell.curve_d, cell.curve_fee, d)
-    : cell.fee_base;
-  const tpvModel = cell.curve_tpv
-    ? interpolateSeries(cell.curve_d, cell.curve_tpv, d)
-    : cell.tpv_base;
-  const revolveModel = cell.curve_revolve
-    ? interpolateSeries(cell.curve_d, cell.curve_revolve, d)
-    : cell.revolving_balance_base;
-  const rewardsModel = cell.curve_rewards
-    ? interpolateSeries(cell.curve_d, cell.curve_rewards, d)
-    : cell.rewards_base;
-
-  const feeRev = feeModel * (econ.feeLevel / 100) * (1 + d / 100) * scale;
-  const tpvRetained = tpvModel * scale;
-  const interchangeRev = tpvRetained * (econ.interchange / 100);
-  const revolvingRetained = revolveModel * scale;
-  const interestRev = revolvingRetained * (econ.revolvingMargin / 100) * 12;
-
-  const rewardsCost = rewardsModel * (econ.rewardsMultiplier / 100) * scale;
-  const opexCost = retained * econ.opexPerCard;
-
-  const revenue = feeRev + interchangeRev + interestRev;
-  const cost = rewardsCost + opexCost;
-  const profit = revenue - cost;
-
-  return {
-    retained,
-    tpvRetained,
-    churn: adjustedChurn,
-    feeRev,
-    interchangeRev,
-    interestRev,
-    rewardsCost,
-    opexCost,
-    revenue,
-    cost,
-    profit,
-  };
-}
-
-function evaluatePolicyTotals(cells: CellData[], dMap: Record<string, number>, econ: EconParams) {
-  let totalCards = 0;
-  let retained = 0;
-  let tpvRetained = 0;
-  let feeRev = 0;
-  let interchangeRev = 0;
-  let interestRev = 0;
-  let rewardsCost = 0;
-  let opexCost = 0;
-  let revenue = 0;
-  let cost = 0;
-  let profit = 0;
-
-  for (const cell of cells) {
-    const key = `${cell.segment}__${cell.category}`;
-    const d = dMap[key] ?? 0;
-    const res = evaluateCell(cell, d, econ);
-    totalCards += cell.n_cards;
-    retained += res.retained;
-    tpvRetained += res.tpvRetained;
-    feeRev += res.feeRev;
-    interchangeRev += res.interchangeRev;
-    interestRev += res.interestRev;
-    rewardsCost += res.rewardsCost;
-    opexCost += res.opexCost;
-    revenue += res.revenue;
-    cost += res.cost;
-    profit += res.profit;
-  }
-
-  const churn = totalCards > 0 ? 1 - retained / totalCards : 0;
-  return {
-    totalCards,
-    retained,
-    tpvRetained,
-    churn,
-    feeRev,
-    interchangeRev,
-    interestRev,
-    rewardsCost,
-    opexCost,
-    revenue,
-    cost,
-    profit,
-  };
-}
-
-function computeClvPerCard(annualProfit: number, totalCards: number, retentionRate: number, clv: ClvParams): number {
-  const annualMargin = totalCards > 0 ? annualProfit / totalCards : 0;
-  const r = clv.mode === 'manual' ? clv.manualRetention / 100 : retentionRate;
-  const disc = 1 + clv.discountRate / 100;
-  let pv = 0;
-  for (let year = 1; year <= clv.horizonYears; year++) {
-    const survival = Math.pow(r, year - 1);
-    const cashFlow = survival * (annualMargin + clv.crossSellMargin);
-    pv += cashFlow / Math.pow(disc, year);
-  }
-  return pv - clv.replacementCost;
-}
-
 function sliderTrackStyle(val: number, min: number, max: number): React.CSSProperties {
   const pct = Math.max(0, Math.min(100, ((val - min) / (max - min || 1)) * 100));
   return {
@@ -316,31 +94,18 @@ function cellHeatBg(d: number): string {
 
 export default function PricingLab({ data }: { data: LabDataset }) {
   const [activeTab, setActiveTab] = useState<ActiveTab>('simulator');
-  const [activePreset, setActivePreset] = useState<PresetKey>('none');
+  const [activePreset, setActivePreset] = useState<PresetSelection>('none');
   const [econPreset, setEconPreset] = useState<EconPresetKey>('base');
   const [globalSlider, setGlobalSlider] = useState<number>(0);
 
-  const [dMap, setDMap] = useState<Record<string, number>>(() => {
-    const initial: Record<string, number> = {};
-    for (const c of data.cells) {
-      initial[`${c.segment}__${c.category}`] = 0;
-    }
-    return initial;
-  });
+  const [dMap, setDMap] = useState<Record<string, number>>(() => zeroPolicy(data.cells));
 
   const [econ, setEcon] = useState<EconParams>({
     ...ECON_PRESETS.base.params,
     priceSensitivity: 1.0,
   });
 
-  const [clv, setClv] = useState<ClvParams>({
-    mode: 'policy',
-    manualRetention: 92,
-    discountRate: 12,
-    crossSellMargin: 60,
-    replacementCost: 150,
-    horizonYears: 5,
-  });
+  const [clv, setClv] = useState<ClvParams>(CLV_SCENARIOS.base.params);
 
   const [hoveredBar, setHoveredBar] = useState<{ label: string; profitM: number; churnPct: number } | null>(null);
   const [hoveredCurve, setHoveredCurve] = useState<{ d: number; profitM: number; churnPct: number } | null>(null);
@@ -360,14 +125,18 @@ export default function PricingLab({ data }: { data: LabDataset }) {
     econ.rewardsMultiplier !== ECON_PRESETS.base.params.rewardsMultiplier ||
     econ.feeLevel !== ECON_PRESETS.base.params.feeLevel;
 
-  const baselineTotals = useMemo(() => {
-    const zeroMap: Record<string, number> = {};
-    for (const c of data.cells) zeroMap[`${c.segment}__${c.category}`] = 0;
-    return evaluatePolicyTotals(data.cells, zeroMap, econ);
-  }, [data.cells, econ]);
+  const baselineTotals = useMemo(
+    () => evaluatePolicyTotals(data.cells, zeroPolicy(data.cells), econ),
+    [data.cells, econ]
+  );
 
   const currentTotals = useMemo(
     () => evaluatePolicyTotals(data.cells, dMap, econ),
+    [data.cells, dMap, econ]
+  );
+
+  const guardrail = useMemo(
+    () => guardrailReport(data.cells, dMap, econ),
     [data.cells, dMap, econ]
   );
 
@@ -402,14 +171,7 @@ export default function PricingLab({ data }: { data: LabDataset }) {
   }, [data.cells, dMap, econ]);
 
   const policyComparisonBars = useMemo(() => {
-    const keys: Array<Exclude<PresetKey, 'custom'>> = [
-      'none',
-      'unif10',
-      'unif20',
-      'unif30',
-      'seg_opt',
-      'seg_guardrail',
-    ];
+    const keys = PRESET_KEYS;
 
     const bars = keys.map((k) => {
       const map: Record<string, number> = {};
@@ -487,14 +249,7 @@ export default function PricingLab({ data }: { data: LabDataset }) {
   }, [data.cells, econ, uniformD]);
 
   const clvComparison = useMemo(() => {
-    const keys: Array<Exclude<PresetKey, 'custom'>> = [
-      'none',
-      'unif10',
-      'unif20',
-      'unif30',
-      'seg_opt',
-      'seg_guardrail',
-    ];
+    const keys = PRESET_KEYS;
 
     const items = keys.map((k) => {
       const map: Record<string, number> = {};
@@ -527,8 +282,7 @@ export default function PricingLab({ data }: { data: LabDataset }) {
       isUser: true,
     });
 
-    const effectiveRetention =
-      clv.mode === 'manual' ? clv.manualRetention : (1 - currentTotals.churn) * 100;
+    const effectiveRetention = effectiveClvRetention(1 - currentTotals.churn, clv) * 100;
 
     return {
       items,
@@ -540,7 +294,51 @@ export default function PricingLab({ data }: { data: LabDataset }) {
     };
   }, [data.cells, econ, currentTotals, clv]);
 
-  function applyPreset(preset: Exclude<PresetKey, 'custom'>) {
+  const clvScenarioComparison = useMemo(() => {
+    const rows = (Object.keys(CLV_SCENARIOS) as ClvScenarioKey[]).map((key) => {
+      const params = CLV_SCENARIOS[key].params;
+      const items = PRESET_KEYS.map((preset) => {
+        const map: Record<string, number> = {};
+        for (const cell of data.cells) {
+          map[`${cell.segment}__${cell.category}`] = cell.preset_d[preset] ?? 0;
+        }
+        const tot = evaluatePolicyTotals(data.cells, map, econ);
+        return {
+          key: preset,
+          label: POLICY_PRESET_LABELS[preset],
+          clvCard: computeClvPerCard(tot.profit, tot.totalCards, 1 - tot.churn, params),
+        };
+      });
+
+      const winner = items.reduce((best, item) => (item.clvCard > best.clvCard ? item : best), items[0]);
+      const userClv = computeClvPerCard(
+        currentTotals.profit,
+        currentTotals.totalCards,
+        1 - currentTotals.churn,
+        params
+      );
+      const userRank = 1 + items.filter((item) => item.clvCard > userClv + 1e-6).length;
+
+      return {
+        key,
+        label: CLV_SCENARIOS[key].label,
+        winnerKey: winner.key,
+        winnerLabel: winner.label,
+        winnerClv: winner.clvCard,
+        userClv,
+        userRank,
+      };
+    });
+
+    const winnerKeys = new Set(rows.map((row) => row.winnerKey));
+    return {
+      rows,
+      stable: winnerKeys.size === 1,
+      winnerLabel: rows[0]?.winnerLabel ?? '—',
+    };
+  }, [data.cells, econ, currentTotals]);
+
+  function applyPreset(preset: PresetKey) {
     const next: Record<string, number> = {};
     for (const cell of data.cells) {
       next[`${cell.segment}__${cell.category}`] = cell.preset_d[preset] ?? 0;
@@ -580,6 +378,16 @@ export default function PricingLab({ data }: { data: LabDataset }) {
       ...prev,
       ...ECON_PRESETS[key].params,
     }));
+  }
+
+  function applyClvScenario(key: ClvScenarioKey) {
+    setClv(CLV_SCENARIOS[key].params);
+  }
+
+  function isClvScenarioActive(key: ClvScenarioKey): boolean {
+    return (Object.keys(CLV_SCENARIOS[key].params) as Array<keyof ClvParams>).every(
+      (prop) => clv[prop] === CLV_SCENARIOS[key].params[prop]
+    );
   }
 
   async function handleCopyScenario() {
@@ -747,7 +555,9 @@ export default function PricingLab({ data }: { data: LabDataset }) {
               <span className="badge badge-warn">Base 100% sintética</span>
               <span className="badge badge-mut tabular-nums">AUC {data.auc.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
               <span className="badge badge-mut tabular-nums">{formatInt(data.total_cards)} cartões</span>
-              <span className="badge badge-pos">Guardrail +3 pp</span>
+              <span className={`badge ${guardrail.breaches.length ? 'badge-rose' : 'badge-pos'}`}>
+                Guardrail +3 pp/célula
+              </span>
             </div>
             <span className="hint-text tabular-nums">
               Política ativa: <b>{activePreset === 'custom' ? 'Personalizada' : POLICY_PRESET_LABELS[activePreset]}</b>
@@ -763,9 +573,11 @@ export default function PricingLab({ data }: { data: LabDataset }) {
 
           <div className="callout-banner">
             <div>
-              <b>Nota metodológica:</b> A política <b>Segmentada (churn +3pp máx.)</b> costuma capturar a maior parte do
-              ganho de lucro com contenção de churn. Todos os números são sintéticos e servem para validação de método e
-              cenários antes de dados internos e piloto controlado.
+              <b>Nota metodológica:</b> A política <b>Segmentada (churn +3pp máx.)</b> limita cada célula a +3 pp de
+              churn incremental. Na matriz, o painel de guardrail conta violações <b>por célula</b>; na curva uniforme, a
+              linha tracejada representa um teto <b>agregado</b> de +3 pp da carteira — são critérios distintos. Todos os
+              números são sintéticos e servem para validação de método e cenários antes de dados internos e piloto
+              controlado.
             </div>
           </div>
         </header>
@@ -820,7 +632,7 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                   <p>Faixa de 0% a 30% (suporte do piloto randomizado). As linhas calculam o efeito em tempo real.</p>
                 </div>
                 <div className="btn-group">
-                  {(Object.keys(POLICY_PRESET_LABELS) as Array<Exclude<PresetKey, 'custom'>>).map((key) => (
+                  {(Object.keys(POLICY_PRESET_LABELS) as PresetKey[]).map((key) => (
                     <button
                       key={key}
                       type="button"
@@ -928,6 +740,22 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                     ))}
                   </tbody>
                 </table>
+              </div>
+
+              <div className="guardrail-panel">
+                <span
+                  className={`badge ${guardrail.breaches.length ? 'badge-rose' : 'badge-pos'}`}
+                >
+                  Guardrail por célula (≤ +3 pp):{' '}
+                  {guardrail.breaches.length === 0 ? 'sem violações' : `${guardrail.breaches.length} de ${guardrail.byCell.length} acima`}
+                </span>
+                <span
+                  className={`badge ${guardrail.aggregateBreached ? 'badge-rose' : 'badge-pos'}`}
+                >
+                  Guardrail agregado (≤ +3 pp):{' '}
+                  {guardrail.aggregateDeltaPp >= 0 ? '+' : ''}{guardrail.aggregateDeltaPp.toFixed(2)} pp · máx célula{' '}
+                  {guardrail.maxCellDeltaPp.toFixed(2)} pp
+                </span>
               </div>
             </section>
 
@@ -1114,7 +942,7 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                       );
                     })}
 
-                    {/* Guardrail reference line (+3pp above baseline churn) */}
+                    {/* Guardrail agregado: +3 pp acima do churn base da carteira */}
                     {(() => {
                       const guardChurnPct = baselineTotals.churn * 100 + 3;
                       const yGuard = 200 - ((guardChurnPct - cMin) / (cMax - cMin || 1)) * 180;
@@ -1131,7 +959,7 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                               strokeDasharray="4 3"
                             />
                             <text x={578} y={yGuard - 4} textAnchor="end" fontSize="9.5" fontWeight="600" fill="#d97706">
-                              Teto +3 pp ({formatPct(guardChurnPct, 1)})
+                              Teto agregado +3 pp ({formatPct(guardChurnPct, 1)})
                             </text>
                           </g>
                         );
@@ -1251,7 +1079,7 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                     </span>
                   )}
                   <span className="legend-item">
-                    <span className="legend-swatch" style={{ background: '#d97706' }} /> Guardrail +3 pp
+                    <span className="legend-swatch" style={{ background: '#d97706' }} /> Teto agregado +3 pp
                   </span>
                 </div>
               </section>
@@ -1433,6 +1261,28 @@ export default function PricingLab({ data }: { data: LabDataset }) {
               </div>
             </header>
 
+            <div className="scenario-bar">
+              <div>
+                <span className="scenario-label">Cenários de robustez (CLV)</span>
+                <p className="hint-text">
+                  Conservador / Base / Otimista: desconto, cross-sell, reposição e stress de retenção — usado para
+                  verificar se a política recomendada continua vencedora.
+                </p>
+              </div>
+              <div className="btn-group">
+                {(Object.keys(CLV_SCENARIOS) as ClvScenarioKey[]).map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    className={`btn ${isClvScenarioActive(key) ? 'is-active' : ''}`}
+                    onClick={() => applyClvScenario(key)}
+                  >
+                    {CLV_SCENARIOS[key].label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <div className="econ-grid">
               <div className="econ-field">
                 <div className="range-top">
@@ -1595,6 +1445,39 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                   );
                 })}
               </svg>
+              <section className="card">
+                <header className="card-head">
+                  <div>
+                    <h2>Robustez do Ranking de CLV</h2>
+                    <p>Vencedora entre as presets padrão em cada cenário e posição de “Sua política”.</p>
+                  </div>
+                  <span className={`badge ${clvScenarioComparison.stable ? 'badge-pos' : 'badge-rose'}`}>
+                    {clvScenarioComparison.stable ? 'Ranking estável' : 'Ranking sensível'}
+                  </span>
+                </header>
+                <div className="table-scroll">
+                  <table className="quant-table">
+                    <thead>
+                      <tr>
+                        <th>Cenário</th>
+                        <th>Vencedora</th>
+                        <th>CLV por cartão</th>
+                        <th>Sua política (posição)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {clvScenarioComparison.rows.map((row) => (
+                        <tr key={row.key}>
+                          <td className="align-left">{row.label}</td>
+                          <td className="tabular-nums">{row.winnerLabel}</td>
+                          <td className="tabular-nums">{formatBRLUnit(row.winnerClv)}</td>
+                          <td className="tabular-nums">#{row.userRank}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
             </div>
           </section>
         )}
@@ -1786,6 +1669,11 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                   (p10 {data.uplift_summary.p10.toLocaleString('pt-BR', { minimumFractionDigits: 4 })} · p90{' '}
                   {data.uplift_summary.p90.toLocaleString('pt-BR', { minimumFractionDigits: 4 })}).
                 </p>
+                <p className="hint-text" style={{ marginTop: 8 }}>
+                  <span className="badge badge-warn" style={{ padding: '2px 8px' }}>Exploratório — in-sample</span>{' '}
+                  Limitação: não há split/AUUC/Qini de validação fora da amostra. Trate como indício, não como ganho
+                  causal.
+                </p>
               </section>
               </div>
 
@@ -1885,3 +1773,6 @@ export default function PricingLab({ data }: { data: LabDataset }) {
     </>
   );
 }
+
+
+
