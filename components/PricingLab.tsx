@@ -833,8 +833,7 @@ export default function PricingLab({ data }: { data: LabDataset }) {
 
                 {uniformMarker ? (
                   <p className="hint-text curve-status">
-                    Cenário atual (uniforme +
-                    {uniformMarker.d.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%):{' '}
+                    Cenário atual:{' '}
                     <b style={{ color: '#059669' }}>{formatBRLMillions(uniformMarker.profitM * 1_000_000)}</b> · churn{' '}
                     <b style={{ color: '#e11d48' }}>{formatPct(uniformMarker.churnPct)}</b>
                   </p>
