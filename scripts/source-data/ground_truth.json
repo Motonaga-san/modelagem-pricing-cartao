@@ -1,0 +1,29 @@
+{
+ "gamma_per_10pp": {
+  "Baixo uso": 0.5,
+  "Transacionador": 0.3,
+  "Revolver": 0.18,
+  "Viajante": 0.1
+ },
+ "category_multiplier": {
+  "Gold": 1.2,
+  "Platinum": 1.0,
+  "Black": 0.7
+ },
+ "nonlinearity_exponent": 1.15,
+ "assumptions": {
+  "interchange": 0.0171,
+  "revolve_net_monthly": 0.01,
+  "opex_year": 180,
+  "rewards": {
+   "Gold": 0.002,
+   "Platinum": 0.005,
+   "Black": 0.009
+  },
+  "base_fee": {
+   "Gold": 300,
+   "Platinum": 600,
+   "Black": 1200
+  }
+ }
+}

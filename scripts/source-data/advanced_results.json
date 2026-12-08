@@ -1,0 +1,2610 @@
+{
+  "bootstrap": {
+    "churn_by_arm": [
+      {
+        "arm": 0,
+        "n": 10020,
+        "churn": 0.05499001996007984,
+        "ci_low": 0.050646207584830336,
+        "ci_high": 0.05908183632734531
+      },
+      {
+        "arm": 10,
+        "n": 10005,
+        "churn": 0.08355822088955522,
+        "ci_low": 0.0782608695652174,
+        "ci_high": 0.08905547226386806
+      },
+      {
+        "arm": 20,
+        "n": 9998,
+        "churn": 0.124124824964993,
+        "ci_low": 0.11722344468893779,
+        "ci_high": 0.1303260652130426
+      },
+      {
+        "arm": 30,
+        "n": 9977,
+        "churn": 0.19033777688683973,
+        "ci_low": 0.18251478400320736,
+        "ci_high": 0.19820837927232635
+      }
+    ],
+    "elasticity_by_segment": [
+      {
+        "segment": "Baixo uso",
+        "elasticity": -0.9283500831887062,
+        "ci_low": -1.0210067191820724,
+        "ci_high": -0.8307260329497812
+      },
+      {
+        "segment": "Revolver",
+        "elasticity": -0.11906576207321158,
+        "ci_low": -0.18642875905557368,
+        "ci_high": -0.05107804778051141
+      },
+      {
+        "segment": "Transacionador",
+        "elasticity": -0.18170443738984016,
+        "ci_low": -0.23343542203498832,
+        "ci_high": -0.12292322398638426
+      },
+      {
+        "segment": "Viajante",
+        "elasticity": 0.0454498745921098,
+        "ci_low": -0.032028347059442505,
+        "ci_high": 0.11906491560440834
+      }
+    ],
+    "gamma_recovery": [
+      {
+        "segment": "Baixo uso",
+        "gamma_true": 0.5,
+        "gamma_est": 0.48913042215872743,
+        "ci_low": 0.4110654675422094,
+        "ci_high": 0.5753747506635937,
+        "recovered": true
+      },
+      {
+        "segment": "Revolver",
+        "gamma_true": 0.18,
+        "gamma_est": 0.21794507784047523,
+        "ci_low": 0.0891208302029422,
+        "ci_high": 0.345771538410396,
+        "recovered": true
+      },
+      {
+        "segment": "Transacionador",
+        "gamma_true": 0.3,
+        "gamma_est": 0.24257753303602742,
+        "ci_low": 0.1593099735568983,
+        "ci_high": 0.33528811147593995,
+        "recovered": true
+      },
+      {
+        "segment": "Viajante",
+        "gamma_true": 0.1,
+        "gamma_est": 0.07323302261144904,
+        "ci_low": -0.13931465502481014,
+        "ci_high": 0.30608935343522853,
+        "recovered": true
+      }
+    ],
+    "policy_profit": [
+      {
+        "policy": "Sem reajuste",
+        "profit": 23110078.629481785,
+        "ci_low": 22928502.17457353,
+        "ci_high": 23284972.726786736
+      },
+      {
+        "policy": "Uniforme +10%",
+        "profit": 24318721.67324632,
+        "ci_low": 24115474.35545333,
+        "ci_high": 24496474.445244946
+      },
+      {
+        "policy": "Uniforme +20%",
+        "profit": 25180325.274950422,
+        "ci_low": 24973067.503101844,
+        "ci_high": 25408132.60782402
+      },
+      {
+        "policy": "Uniforme +30%",
+        "profit": 25586638.60043475,
+        "ci_low": 25379177.696711343,
+        "ci_high": 25848529.207031768
+      },
+      {
+        "policy": "Segmentada (\u00f3tima)",
+        "profit": 25721129.23014114,
+        "ci_low": 25539165.96897733,
+        "ci_high": 26013832.135032903
+      },
+      {
+        "policy": "Segmentada (churn +3pp m\u00e1x.)",
+        "profit": 25602809.74774146,
+        "ci_low": 25416901.232884858,
+        "ci_high": 25820776.797323767
+      }
+    ]
+  },
+  "economic_sensitivity": [
+    {
+      "interchange": 0.012,
+      "revolve_net_monthly": 0.005,
+      "rewards_multiplier": 0.75,
+      "opex_multiplier": 1,
+      "profit": 2330573.2765200003
+    },
+    {
+      "interchange": 0.012,
+      "revolve_net_monthly": 0.005,
+      "rewards_multiplier": 1,
+      "opex_multiplier": 1,
+      "profit": 332004.36152000027
+    },
+    {
+      "interchange": 0.012,
+      "revolve_net_monthly": 0.005,
+      "rewards_multiplier": 1.25,
+      "opex_multiplier": 1,
+      "profit": -1666564.5534799998
+    },
+    {
+      "interchange": 0.012,
+      "revolve_net_monthly": 0.01,
+      "rewards_multiplier": 0.75,
+      "opex_multiplier": 1,
+      "profit": 3336636.1555200005
+    },
+    {
+      "interchange": 0.012,
+      "revolve_net_monthly": 0.01,
+      "rewards_multiplier": 1,
+      "opex_multiplier": 1,
+      "profit": 1338067.2405200005
+    },
+    {
+      "interchange": 0.012,
+      "revolve_net_monthly": 0.01,
+      "rewards_multiplier": 1.25,
+      "opex_multiplier": 1,
+      "profit": -660501.6744799996
+    },
+    {
+      "interchange": 0.012,
+      "revolve_net_monthly": 0.02,
+      "rewards_multiplier": 0.75,
+      "opex_multiplier": 1,
+      "profit": 5348761.913520001
+    },
+    {
+      "interchange": 0.012,
+      "revolve_net_monthly": 0.02,
+      "rewards_multiplier": 1,
+      "opex_multiplier": 1,
+      "profit": 3350192.998520001
+    },
+    {
+      "interchange": 0.012,
+      "revolve_net_monthly": 0.02,
+      "rewards_multiplier": 1.25,
+      "opex_multiplier": 1,
+      "profit": 1351624.0835200003
+    },
+    {
+      "interchange": 0.014,
+      "revolve_net_monthly": 0.005,
+      "rewards_multiplier": 0.75,
+      "opex_multiplier": 1,
+      "profit": 4750609.46694
+    },
+    {
+      "interchange": 0.014,
+      "revolve_net_monthly": 0.005,
+      "rewards_multiplier": 1,
+      "opex_multiplier": 1,
+      "profit": 2752040.5519400006
+    },
+    {
+      "interchange": 0.014,
+      "revolve_net_monthly": 0.005,
+      "rewards_multiplier": 1.25,
+      "opex_multiplier": 1,
+      "profit": 753471.6369400003
+    },
+    {
+      "interchange": 0.014,
+      "revolve_net_monthly": 0.01,
+      "rewards_multiplier": 0.75,
+      "opex_multiplier": 1,
+      "profit": 5756672.34594
+    },
+    {
+      "interchange": 0.014,
+      "revolve_net_monthly": 0.01,
+      "rewards_multiplier": 1,
+      "opex_multiplier": 1,
+      "profit": 3758103.430940001
+    },
+    {
+      "interchange": 0.014,
+      "revolve_net_monthly": 0.01,
+      "rewards_multiplier": 1.25,
+      "opex_multiplier": 1,
+      "profit": 1759534.5159400003
+    },
+    {
+      "interchange": 0.014,
+      "revolve_net_monthly": 0.02,
+      "rewards_multiplier": 0.75,
+      "opex_multiplier": 1,
+      "profit": 7768798.103940001
+    },
+    {
+      "interchange": 0.014,
+      "revolve_net_monthly": 0.02,
+      "rewards_multiplier": 1,
+      "opex_multiplier": 1,
+      "profit": 5770229.188940001
+    },
+    {
+      "interchange": 0.014,
+      "revolve_net_monthly": 0.02,
+      "rewards_multiplier": 1.25,
+      "opex_multiplier": 1,
+      "profit": 3771660.2739400007
+    },
+    {
+      "interchange": 0.0171,
+      "revolve_net_monthly": 0.005,
+      "rewards_multiplier": 0.75,
+      "opex_multiplier": 1,
+      "profit": 8501665.562091
+    },
+    {
+      "interchange": 0.0171,
+      "revolve_net_monthly": 0.005,
+      "rewards_multiplier": 1,
+      "opex_multiplier": 1,
+      "profit": 6503096.647091001
+    },
+    {
+      "interchange": 0.0171,
+      "revolve_net_monthly": 0.005,
+      "rewards_multiplier": 1.25,
+      "opex_multiplier": 1,
+      "profit": 4504527.732091
+    },
+    {
+      "interchange": 0.0171,
+      "revolve_net_monthly": 0.01,
+      "rewards_multiplier": 0.75,
+      "opex_multiplier": 1,
+      "profit": 9507728.441091001
+    },
+    {
+      "interchange": 0.0171,
+      "revolve_net_monthly": 0.01,
+      "rewards_multiplier": 1,
+      "opex_multiplier": 1,
+      "profit": 7509159.526091001
+    },
+    {
+      "interchange": 0.0171,
+      "revolve_net_monthly": 0.01,
+      "rewards_multiplier": 1.25,
+      "opex_multiplier": 1,
+      "profit": 5510590.611091001
+    },
+    {
+      "interchange": 0.0171,
+      "revolve_net_monthly": 0.02,
+      "rewards_multiplier": 0.75,
+      "opex_multiplier": 1,
+      "profit": 11519854.199091
+    },
+    {
+      "interchange": 0.0171,
+      "revolve_net_monthly": 0.02,
+      "rewards_multiplier": 1,
+      "opex_multiplier": 1,
+      "profit": 9521285.284091
+    },
+    {
+      "interchange": 0.0171,
+      "revolve_net_monthly": 0.02,
+      "rewards_multiplier": 1.25,
+      "opex_multiplier": 1,
+      "profit": 7522716.369091001
+    },
+    {
+      "interchange": 0.02,
+      "revolve_net_monthly": 0.005,
+      "rewards_multiplier": 0.75,
+      "opex_multiplier": 1,
+      "profit": 12010718.0382
+    },
+    {
+      "interchange": 0.02,
+      "revolve_net_monthly": 0.005,
+      "rewards_multiplier": 1,
+      "opex_multiplier": 1,
+      "profit": 10012149.1232
+    },
+    {
+      "interchange": 0.02,
+      "revolve_net_monthly": 0.005,
+      "rewards_multiplier": 1.25,
+      "opex_multiplier": 1,
+      "profit": 8013580.2082
+    },
+    {
+      "interchange": 0.02,
+      "revolve_net_monthly": 0.01,
+      "rewards_multiplier": 0.75,
+      "opex_multiplier": 1,
+      "profit": 13016780.9172
+    },
+    {
+      "interchange": 0.02,
+      "revolve_net_monthly": 0.01,
+      "rewards_multiplier": 1,
+      "opex_multiplier": 1,
+      "profit": 11018212.0022
+    },
+    {
+      "interchange": 0.02,
+      "revolve_net_monthly": 0.01,
+      "rewards_multiplier": 1.25,
+      "opex_multiplier": 1,
+      "profit": 9019643.0872
+    },
+    {
+      "interchange": 0.02,
+      "revolve_net_monthly": 0.02,
+      "rewards_multiplier": 0.75,
+      "opex_multiplier": 1,
+      "profit": 15028906.6752
+    },
+    {
+      "interchange": 0.02,
+      "revolve_net_monthly": 0.02,
+      "rewards_multiplier": 1,
+      "opex_multiplier": 1,
+      "profit": 13030337.760200001
+    },
+    {
+      "interchange": 0.02,
+      "revolve_net_monthly": 0.02,
+      "rewards_multiplier": 1.25,
+      "opex_multiplier": 1,
+      "profit": 11031768.8452
+    }
+  ],
+  "monthly": {
+    "n_cards": 8000,
+    "months": 24,
+    "rows": 192000,
+    "feature_rows": 8000,
+    "declining_spend_share": 0.028125,
+    "monthly_churn_model_auc": 0.6349440958815958
+  },
+  "observational": {
+    "naive_logit_per_10pp": 0.16592900245372355,
+    "randomized_adjusted_logit_per_10pp": 0.5231588684537846,
+    "note": "Amostra sint\u00e9tica com atribui\u00e7\u00e3o observacional dependente de risco/proxies; compara\u00e7\u00e3o ilustrativa, n\u00e3o identifica\u00e7\u00e3o de efeito real."
+  },
+  "extended_pilot": {
+    "target_segments": [
+      "Viajante",
+      "Revolver",
+      "Transacionador"
+    ],
+    "arms": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "n": 27442,
+    "results": [
+      {
+        "behavior_segment": "Revolver",
+        "extended_arm": 0,
+        "n": 1525,
+        "churn_rate": 0.043278688524590166
+      },
+      {
+        "behavior_segment": "Revolver",
+        "extended_arm": 10,
+        "n": 1575,
+        "churn_rate": 0.05015873015873016
+      },
+      {
+        "behavior_segment": "Revolver",
+        "extended_arm": 20,
+        "n": 1575,
+        "churn_rate": 0.05714285714285714
+      },
+      {
+        "behavior_segment": "Revolver",
+        "extended_arm": 30,
+        "n": 1636,
+        "churn_rate": 0.06662591687041565
+      },
+      {
+        "behavior_segment": "Revolver",
+        "extended_arm": 40,
+        "n": 1479,
+        "churn_rate": 0.08248816768086545
+      },
+      {
+        "behavior_segment": "Revolver",
+        "extended_arm": 50,
+        "n": 1497,
+        "churn_rate": 0.13159652638610556
+      },
+      {
+        "behavior_segment": "Transacionador",
+        "extended_arm": 0,
+        "n": 2378,
+        "churn_rate": 0.036585365853658534
+      },
+      {
+        "behavior_segment": "Transacionador",
+        "extended_arm": 10,
+        "n": 2367,
+        "churn_rate": 0.049429657794676805
+      },
+      {
+        "behavior_segment": "Transacionador",
+        "extended_arm": 20,
+        "n": 2361,
+        "churn_rate": 0.084286319356205
+      },
+      {
+        "behavior_segment": "Transacionador",
+        "extended_arm": 30,
+        "n": 2366,
+        "churn_rate": 0.12256973795435334
+      },
+      {
+        "behavior_segment": "Transacionador",
+        "extended_arm": 40,
+        "n": 2340,
+        "churn_rate": 0.17735042735042736
+      },
+      {
+        "behavior_segment": "Transacionador",
+        "extended_arm": 50,
+        "n": 2380,
+        "churn_rate": 0.23319327731092437
+      },
+      {
+        "behavior_segment": "Viajante",
+        "extended_arm": 0,
+        "n": 657,
+        "churn_rate": 0.030441400304414
+      },
+      {
+        "behavior_segment": "Viajante",
+        "extended_arm": 10,
+        "n": 632,
+        "churn_rate": 0.03322784810126582
+      },
+      {
+        "behavior_segment": "Viajante",
+        "extended_arm": 20,
+        "n": 645,
+        "churn_rate": 0.03565891472868217
+      },
+      {
+        "behavior_segment": "Viajante",
+        "extended_arm": 30,
+        "n": 688,
+        "churn_rate": 0.036337209302325583
+      },
+      {
+        "behavior_segment": "Viajante",
+        "extended_arm": 40,
+        "n": 683,
+        "churn_rate": 0.04538799414348463
+      },
+      {
+        "behavior_segment": "Viajante",
+        "extended_arm": 50,
+        "n": 658,
+        "churn_rate": 0.0425531914893617
+      }
+    ]
+  },
+  "uplift": {
+    "model": "LogisticRegression com intera\u00e7\u00f5es tratamento \u00d7 covari\u00e1veis",
+    "n": 40000,
+    "mean_uplift_10pp": 0.0304393359997193,
+    "p10": 0.005905617435610603,
+    "p90": 0.07390425128181342,
+    "policy_comparison": {
+      "customer_level_profit": 25723100.536838163,
+      "segment_policy_profit_under_uplift_model": 25159657.116898663,
+      "customer_level_churn": 0.13455691894618418,
+      "selected_increase_share": {
+        "0": 0.021175,
+        "10": 0.1357,
+        "20": 0.287325,
+        "30": 0.5558
+      },
+      "warning": "Pol\u00edtica explorat\u00f3ria estimada dentro do suporte 0\u201330%; n\u00e3o \u00e9 avalia\u00e7\u00e3o causal fora da amostra."
+    }
+  },
+  "ltv_sensitivity": [
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv": 520.9389099494574
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv": 370.9389099494574
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv": 220.9389099494574
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv": 687.4360166628815
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv": 537.4360166628815
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv": 387.43601666288146
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv": 853.9331233763057
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv": 703.9331233763057
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv": 553.9331233763057
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv": 477.5740979262732
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv": 327.5740979262732
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv": 177.57409792627323
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv": 630.2113919109224
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv": 480.21139191092243
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv": 330.21139191092243
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv": 782.8486858955716
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv": 632.8486858955716
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv": 482.84868589557163
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv": 440.1135711771018
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv": 290.1135711771018
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv": 140.1135711771018
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv": 580.7781190286141
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv": 430.7781190286141
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv": 280.7781190286141
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv": 721.4426668801266
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv": 571.4426668801266
+    },
+    {
+      "annual_retention": 0.8,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv": 421.4426668801266
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv": 601.5161081942556
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv": 451.5161081942556
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv": 301.5161081942556
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv": 793.766465660507
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv": 643.766465660507
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv": 493.76646566050704
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv": 986.0168231267588
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv": 836.0168231267588
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv": 686.0168231267588
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv": 547.9736929237189
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv": 397.9736929237189
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv": 247.9736929237189
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv": 723.1113773706754
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv": 573.1113773706754
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv": 423.1113773706754
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv": 898.249061817632
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv": 748.249061817632
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv": 598.249061817632
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv": 502.00072022575455
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv": 352.00072022575455
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv": 202.00072022575455
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv": 662.4449986033335
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv": 512.4449986033335
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv": 362.4449986033335
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv": 822.8892769809123
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv": 672.8892769809123
+    },
+    {
+      "annual_retention": 0.88,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv": 522.8892769809123
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv": 647.0082057249473
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv": 497.0082057249473
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv": 347.0082057249473
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv": 853.7982769129479
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv": 703.7982769129479
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv": 553.7982769129479
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv": 1060.5883481009485
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv": 910.5883481009485
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv": 760.5883481009485
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv": 587.6100065791409
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv": 437.6100065791409
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv": 287.6100065791409
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv": 775.4158396676605
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv": 625.4158396676605
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv": 475.4158396676605
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv": 963.2216727561802
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv": 813.2216727561802
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv": 663.2216727561802
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv": 536.7506049672005
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv": 386.7506049672005
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv": 236.7506049672005
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv": 708.3012821135661
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv": 558.3012821135661
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv": 408.3012821135661
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv": 879.8519592599318
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv": 729.8519592599318
+    },
+    {
+      "annual_retention": 0.92,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv": 579.8519592599318
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv": 696.2728314246783
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv": 546.2728314246783
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv": 396.2728314246783
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv": 918.8083527713562
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv": 768.8083527713562
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv": 618.8083527713562
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv": 1141.3438741180346
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv": 991.3438741180346
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv": 841.3438741180346
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv": 630.4592425628085
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv": 480.4592425628085
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv": 330.4592425628085
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv": 831.9601052985732
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv": 681.9601052985732
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv": 531.9601052985732
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv": 1033.460968034338
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv": 883.4609680343381
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv": 733.4609680343381
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv": 574.2540296637302
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv": 424.2540296637302
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv": 274.2540296637302
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv": 757.7911635415055
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv": 607.7911635415055
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv": 457.7911635415055
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv": 941.3282974192812
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv": 791.3282974192812
+    },
+    {
+      "annual_retention": 0.96,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv": 641.3282974192812
+    }
+  ],
+  "ltv_policy_sensitivity": [
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv_per_card": 2085.174021701581
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv_per_card": 1935.1740217015808
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv_per_card": 1785.1740217015808
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv_per_card": 2301.7209981233573
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv_per_card": 2151.7209981233573
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv_per_card": 2001.7209981233573
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv_per_card": 2518.2679745451337
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv_per_card": 2368.2679745451337
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv_per_card": 2218.2679745451337
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv_per_card": 1890.162269431914
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv_per_card": 1740.162269431914
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv_per_card": 1590.162269431914
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv_per_card": 2086.4571206683554
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv_per_card": 1936.4571206683554
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv_per_card": 1786.4571206683554
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv_per_card": 2282.7519719047973
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv_per_card": 2132.7519719047973
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv_per_card": 1982.7519719047973
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv_per_card": 1723.4622051759666
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv_per_card": 1573.4622051759666
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv_per_card": 1423.4622051759666
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv_per_card": 1902.4451224883112
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv_per_card": 1752.4451224883112
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv_per_card": 1602.4451224883112
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv_per_card": 2081.428039800656
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv_per_card": 1931.4280398006558
+    },
+    {
+      "policy": "Sem reajuste",
+      "annual_retention": 0.9451561159025805,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv_per_card": 1781.4280398006558
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv_per_card": 2093.5366419248253
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv_per_card": 1943.5366419248253
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv_per_card": 1793.5366419248253
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv_per_card": 2300.146512629796
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv_per_card": 2150.146512629796
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv_per_card": 2000.1465126297958
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv_per_card": 2506.7563833347663
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv_per_card": 2356.7563833347663
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv_per_card": 2206.7563833347663
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv_per_card": 1901.4095419436153
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv_per_card": 1751.4095419436153
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv_per_card": 1601.4095419436153
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv_per_card": 2089.0585048282464
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv_per_card": 1939.0585048282464
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv_per_card": 1789.0585048282464
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv_per_card": 2276.707467712878
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv_per_card": 2126.707467712878
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv_per_card": 1976.707467712878
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv_per_card": 1736.8964147465672
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv_per_card": 1586.8964147465672
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv_per_card": 1436.8964147465672
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv_per_card": 1908.309676158975
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv_per_card": 1758.309676158975
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv_per_card": 1608.309676158975
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv_per_card": 2079.722937571383
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv_per_card": 1929.7229375713832
+    },
+    {
+      "policy": "Uniforme +10%",
+      "annual_retention": 0.9195233724972913,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv_per_card": 1779.7229375713832
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv_per_card": 1996.447328738969
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv_per_card": 1846.447328738969
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv_per_card": 1696.447328738969
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv_per_card": 2186.7337343613826
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv_per_card": 2036.7337343613826
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv_per_card": 1886.7337343613826
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv_per_card": 2377.0201399837956
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv_per_card": 2227.0201399837956
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv_per_card": 2077.0201399837956
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv_per_card": 1819.5382178960733
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv_per_card": 1669.5382178960733
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv_per_card": 1519.5382178960733
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv_per_card": 1992.9629721543035
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv_per_card": 1842.9629721543035
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv_per_card": 1692.9629721543035
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv_per_card": 2166.3877264125335
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv_per_card": 2016.3877264125335
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv_per_card": 1866.3877264125335
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv_per_card": 1667.5775043929684
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv_per_card": 1517.5775043929684
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv_per_card": 1367.5775043929684
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv_per_card": 1826.5185016534178
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv_per_card": 1676.5185016534178
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv_per_card": 1526.5185016534178
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv_per_card": 1985.4594989138675
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv_per_card": 1835.4594989138675
+    },
+    {
+      "policy": "Uniforme +20%",
+      "annual_retention": 0.8743408773350704,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv_per_card": 1685.4594989138675
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv_per_card": 1802.3268650198747
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv_per_card": 1652.3268650198747
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv_per_card": 1502.3268650198747
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv_per_card": 1971.3832441557493
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv_per_card": 1821.3832441557493
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv_per_card": 1671.3832441557493
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv_per_card": 2140.439623291624
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv_per_card": 1990.4396232916238
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv_per_card": 1840.4396232916238
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv_per_card": 1651.1630842470595
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv_per_card": 1501.1630842470595
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv_per_card": 1351.1630842470595
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv_per_card": 1806.0404584921316
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv_per_card": 1656.0404584921316
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv_per_card": 1506.0404584921316
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv_per_card": 1960.9178327372038
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv_per_card": 1810.9178327372038
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv_per_card": 1660.9178327372038
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv_per_card": 1520.6698517803043
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv_per_card": 1370.6698517803043
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv_per_card": 1220.6698517803043
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv_per_card": 1663.3070969951063
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv_per_card": 1513.3070969951063
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv_per_card": 1363.3070969951063
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv_per_card": 1805.9443422099082
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv_per_card": 1655.9443422099082
+    },
+    {
+      "policy": "Uniforme +30%",
+      "annual_retention": 0.8085701667064659,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv_per_card": 1505.9443422099082
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv_per_card": 1945.4294958750843
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv_per_card": 1795.4294958750843
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv_per_card": 1645.4294958750843
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv_per_card": 2126.9546049915543
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv_per_card": 1976.9546049915543
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv_per_card": 1826.9546049915543
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv_per_card": 2308.4797141080244
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv_per_card": 2158.4797141080244
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv_per_card": 2008.4797141080244
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv_per_card": 1776.6618989038607
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv_per_card": 1626.6618989038607
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv_per_card": 1476.6618989038607
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv_per_card": 1942.4395566115377
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv_per_card": 1792.4395566115377
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv_per_card": 1642.4395566115377
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv_per_card": 2108.2172143192147
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv_per_card": 1958.2172143192147
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv_per_card": 1808.2172143192147
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv_per_card": 1631.416567685313
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv_per_card": 1481.416567685313
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv_per_card": 1331.416567685313
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv_per_card": 1783.6416013302792
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv_per_card": 1633.6416013302792
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv_per_card": 1483.6416013302792
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv_per_card": 1935.866634975245
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv_per_card": 1785.866634975245
+    },
+    {
+      "policy": "Segmentada (\u00f3tima)",
+      "annual_retention": 0.8482684292797047,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv_per_card": 1635.866634975245
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv_per_card": 2192.7642968190803
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv_per_card": 2042.7642968190803
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv_per_card": 1892.7642968190803
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv_per_card": 2398.3133894466987
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv_per_card": 2248.3133894466987
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv_per_card": 2098.3133894466987
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv_per_card": 2603.8624820743166
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv_per_card": 2453.8624820743166
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.08,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv_per_card": 2303.8624820743166
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv_per_card": 1991.9568070181679
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv_per_card": 1841.9568070181679
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv_per_card": 1691.9568070181679
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv_per_card": 2178.682263479654
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv_per_card": 2028.682263479654
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv_per_card": 1878.682263479654
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv_per_card": 2365.4077199411395
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv_per_card": 2215.4077199411395
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.12,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv_per_card": 2065.4077199411395
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 0,
+      "clv_per_card": 1819.9781705320074
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 150,
+      "clv_per_card": 1669.9781705320074
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 0,
+      "replacement_cost": 300,
+      "clv_per_card": 1519.9781705320074
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 0,
+      "clv_per_card": 1990.582399220702
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 150,
+      "clv_per_card": 1840.582399220702
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 60,
+      "replacement_cost": 300,
+      "clv_per_card": 1690.582399220702
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 0,
+      "clv_per_card": 2161.1866279093965
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 150,
+      "clv_per_card": 2011.1866279093965
+    },
+    {
+      "policy": "Segmentada (churn +3pp m\u00e1x.)",
+      "annual_retention": 0.9167084160953433,
+      "discount_rate": 0.16,
+      "cross_sell_margin_year": 120,
+      "replacement_cost": 300,
+      "clv_per_card": 1861.1866279093965
+    }
+  ],
+  "validation": {
+    "true_gamma": {
+      "Baixo uso": 0.5,
+      "Transacionador": 0.3,
+      "Revolver": 0.18,
+      "Viajante": 0.1
+    },
+    "monthly_features_created": true,
+    "extended_support_max_pct": 50
+  }
+}
