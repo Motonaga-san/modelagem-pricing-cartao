@@ -19,7 +19,7 @@ import { BarChart, LineChart } from "./charts";
 
 const REPO_URL = "https://github.com/Motonaga-san/modelagem-pricing-cartao";
 const LIVE_URL = "https://modelagem-pricing-cartao.vercel.app";
-const PALETTE = ["#1f6b4f", "#c98a1b", "#b4432f", "#4a6fa5", "#7a5ea8", "#2f8f83"];
+const PALETTE = ["#28734f", "#b07a24", "#cc092f", "#4a6fa5", "#7a5ea8", "#2f8f83"];
 
 const range = (a: number, b: number, step: number) => {
   const out: number[] = [];
