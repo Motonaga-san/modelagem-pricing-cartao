@@ -81,7 +81,7 @@ function formatPct(value: number, decimals = 2): string {
 function sliderTrackStyle(val: number, min: number, max: number): React.CSSProperties {
   const pct = Math.max(0, Math.min(100, ((val - min) / (max - min || 1)) * 100));
   return {
-    background: `linear-gradient(to right, #0f172a 0%, #0f172a ${pct}%, #cbd5e1 ${pct}%, #cbd5e1 100%)`,
+    background: `linear-gradient(to right, #cc092f 0%, #cc092f ${pct}%, #e5e6e8 ${pct}%, #e5e6e8 100%)`,
   };
 }
 
@@ -769,7 +769,7 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                       const x = 62 + idx * slotW + (slotW - rectW) / 2;
                       const h = Math.max(2, (bar.profitM / maxBarVal) * 176);
                       const y = 204 - h;
-                      const fill = bar.isUser ? '#059669' : '#0f172a';
+                      const fill = bar.isUser ? '#cc092f' : '#9a9da1';
 
                       return (
                         <g
@@ -785,7 +785,7 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                             textAnchor="middle"
                             fontSize="10.5"
                             fontWeight="700"
-                            fill={bar.isUser ? '#059669' : '#0f172a'}
+                            fill={bar.isUser ? '#cc092f' : '#252525'}
                             fontFamily="JetBrains Mono, monospace"
                           >
                             {bar.profitM.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
@@ -811,10 +811,10 @@ export default function PricingLab({ data }: { data: LabDataset }) {
 
                 <div className="chart-legend">
                   <span className="legend-item">
-                    <span className="legend-swatch" style={{ background: '#0f172a' }} /> Presets de referência
+                    <span className="legend-swatch" style={{ background: '#9a9da1' }} /> Presets de referência
                   </span>
                   <span className="legend-item">
-                    <span className="legend-swatch" style={{ background: '#059669' }} /> Sua política simulada
+                    <span className="legend-swatch" style={{ background: '#cc092f' }} /> Sua política simulada
                   </span>
                 </div>
               </section>
@@ -1390,7 +1390,7 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                   const x = 68 + idx * slotW + (slotW - rectW) / 2;
                   const h = Math.max(2, (item.clvCard / clvMax) * 176);
                   const y = 204 - h;
-                  const fill = item.isUser ? '#059669' : '#0f172a';
+                  const fill = item.isUser ? '#cc092f' : '#9a9da1';
                   return (
                     <g key={item.label}>
                       <rect x={x} y={y} width={rectW} height={h} rx={4} fill={fill} opacity={item.isUser ? 1 : 0.88} />
@@ -1400,7 +1400,7 @@ export default function PricingLab({ data }: { data: LabDataset }) {
                         textAnchor="middle"
                         fontSize="10"
                         fontWeight="700"
-                        fill={item.isUser ? '#059669' : '#0f172a'}
+                        fill={item.isUser ? '#cc092f' : '#252525'}
                         fontFamily="JetBrains Mono, monospace"
                       >
                         {formatBRLUnit(item.clvCard)}
