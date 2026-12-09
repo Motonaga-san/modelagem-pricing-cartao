@@ -256,7 +256,7 @@ body {
 
 .hero-sub {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.55;
   color: var(--text-secondary);
   max-width: 100%;
@@ -272,7 +272,7 @@ body {
   border-radius: var(--radius-md);
   background: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--text-secondary);
   text-align: justify;
@@ -684,9 +684,9 @@ table.quant-table tr:last-child td {
 
 .hint-text {
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-muted);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .site-footer {
