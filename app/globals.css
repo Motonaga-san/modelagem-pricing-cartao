@@ -172,7 +172,7 @@ body {
   padding: 24px 24px 64px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 32px;
 }
 
 /* Hero Header */
