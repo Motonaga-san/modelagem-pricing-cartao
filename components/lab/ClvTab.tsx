@@ -2,7 +2,12 @@
 
 import { useMemo } from "react";
 import type { LabDataset } from "@/lib/labDataset";
-import { brl0 as formatBRLUnit, int as formatInt, mi as formatBRLMillions, pctValue as formatPct } from "@/lib/format";
+import {
+  brl0 as formatBRLUnit,
+  int as formatInt,
+  mi as formatBRLMillions,
+  pctValue as formatPct,
+} from "@/lib/format";
 import {
   CLV_SCENARIOS,
   computeClvPerCard,
@@ -28,7 +33,6 @@ export function ClvTab({
   clv: ClvParams;
   onClvChange: (update: ClvParams | ((prev: ClvParams) => ClvParams)) => void;
 }) {
-
   const clvComparison = useMemo(() => {
     const items = PRESET_KEYS.map((k) => {
       const map: Record<string, number> = {};
@@ -125,9 +129,9 @@ export function ClvTab({
     );
   }
 
-        const barW = 600;
-        const barH = 230;
-        const clvMax = Math.max(2200, ...clvComparison.items.map((i) => i.clvCard)) * 1.1;
+  const barW = 600;
+  const barH = 230;
+  const clvMax = Math.max(2200, ...clvComparison.items.map((i) => i.clvCard)) * 1.1;
 
   return (
     <section className="card">
@@ -299,58 +303,68 @@ export function ClvTab({
         </div>
       </div>
 
-      <div className="chart-box">
-        <svg viewBox={`0 0 ${barW} ${barH}`} role="img" aria-label="CLV por cartão por política">
-          {[0, 0.5, 1].map((frac) => {
-            const y = 184 - frac * 160;
-            const val = clvMax * frac;
-            return (
-              <g key={frac}>
-                <line x1={58} x2={560} y1={y} y2={y} stroke="#e2e8f0" strokeDasharray="3 3" />
-                <text
-                  x={52}
-                  y={y + 4}
-                  textAnchor="end"
-                  fontSize="10"
-                  fill="#64748b"
-                  fontFamily="JetBrains Mono, monospace"
-                >
-                  {formatBRLUnit(val)}
-                </text>
-              </g>
-            );
-          })}
+      <div className="grid-2">
+        <section className="card">
+          <header className="card-head">
+            <div>
+              <h2>CLV por Cartão por Política (12m)</h2>
+              <p>Comparação de CLV por cartão entre as presets de política e “Sua política”.</p>
+            </div>
+          </header>
+          <div className="chart-box">
+            <svg viewBox={`0 0 ${barW} ${barH}`} role="img" aria-label="CLV por cartão por política">
+              {[0, 0.5, 1].map((frac) => {
+                const y = 184 - frac * 160;
+                const val = clvMax * frac;
+                return (
+                  <g key={frac}>
+                    <line x1={58} x2={560} y1={y} y2={y} stroke="#e2e8f0" strokeDasharray="3 3" />
+                    <text
+                      x={52}
+                      y={y + 4}
+                      textAnchor="end"
+                      fontSize="10"
+                      fill="#64748b"
+                      fontFamily="JetBrains Mono, monospace"
+                    >
+                      {formatBRLUnit(val)}
+                    </text>
+                  </g>
+                );
+              })}
 
-          {clvComparison.items.map((item, idx) => {
-            const n = clvComparison.items.length;
-            const slotW = 502 / n;
-            const rectW = Math.min(44, slotW * 0.62);
-            const x = 58 + idx * slotW + (slotW - rectW) / 2;
-            const h = Math.max(2, (item.clvCard / clvMax) * 160);
-            const y = 184 - h;
-            const fill = item.isUser ? "#cc092f" : "#9a9da1";
-            return (
-              <g key={item.label}>
-                <rect x={x} y={y} width={rectW} height={h} rx={4} fill={fill} opacity={item.isUser ? 1 : 0.88} />
-                <text
-                  x={x + rectW / 2}
-                  y={y - 6}
-                  textAnchor="middle"
-                  fontSize="11"
-                  fontWeight="700"
-                  fill={item.isUser ? "#cc092f" : "#252525"}
-                  fontFamily="JetBrains Mono, monospace"
-                >
-                  {formatBRLUnit(item.clvCard)}
-                </text>
-                <text x={x + rectW / 2} y={204} textAnchor="middle" fontSize="10.5" fill="#334155" fontWeight="600">
-                  {item.label}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
-      </div>
+              {clvComparison.items.map((item, idx) => {
+                const n = clvComparison.items.length;
+                const slotW = 502 / n;
+                const rectW = Math.min(44, slotW * 0.62);
+                const x = 58 + idx * slotW + (slotW - rectW) / 2;
+                const h = Math.max(2, (item.clvCard / clvMax) * 160);
+                const y = 184 - h;
+                const fill = item.isUser ? "#cc092f" : "#9a9da1";
+                return (
+                  <g key={item.label}>
+                    <rect x={x} y={y} width={rectW} height={h} rx={4} fill={fill} opacity={item.isUser ? 1 : 0.88} />
+                    <text
+                      x={x + rectW / 2}
+                      y={y - 6}
+                      textAnchor="middle"
+                      fontSize="11"
+                      fontWeight="700"
+                      fill={item.isUser ? "#cc092f" : "#252525"}
+                      fontFamily="JetBrains Mono, monospace"
+                    >
+                      {formatBRLUnit(item.clvCard)}
+                    </text>
+                    <text x={x + rectW / 2} y={204} textAnchor="middle" fontSize="10.5" fill="#334155" fontWeight="600">
+                      {item.label}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+        </section>
+
         <section className="card">
           <header className="card-head">
             <div>
@@ -384,6 +398,7 @@ export function ClvTab({
             </table>
           </div>
         </section>
+      </div>
     </section>
   );
 }
