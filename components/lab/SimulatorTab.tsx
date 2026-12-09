@@ -242,8 +242,7 @@ export function SimulatorTab({
             <h2>Estratégia de Reajuste da Anuidade</h2>
             <p>
               Defina os percentuais de reajuste por perfil de cliente e categoria de cartão. Explore cenários de 0% a
-              30% e acompanhe, em tempo real, os impactos sobre receita, retenção e rentabilidade da carteira. Curvas
-              estimadas nos braços 0/10/20/30% com interpolação linear; 5/15/25% não são pontos observados.
+              30% e acompanhe, em tempo real, os impactos sobre receita, retenção e rentabilidade da carteira.
             </p>
           </div>
           <div className="btn-group">

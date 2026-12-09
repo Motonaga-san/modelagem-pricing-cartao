@@ -172,7 +172,7 @@ body {
   padding: 24px 24px 64px;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 36px;
 }
 
 /* Hero Header */
@@ -367,7 +367,7 @@ body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
-  margin: 6px 0;
+  margin: 0;
 }
 
 @media (max-width: 1024px) {
