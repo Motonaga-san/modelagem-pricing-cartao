@@ -1,12 +1,14 @@
 -- Modelagem & Pricing de Cartão — esquema opcional (Postgres / Supabase)
 -- Dados 100% sintéticos. O dashboard funciona sem Supabase (usa public/lab_data.json).
 -- Execute no SQL Editor do Supabase apenas se quiser servir as curvas pelo banco.
+-- Referência apenas: a fonte canônica de fórmulas é lib/pricingModel.ts. As curvas usam
+-- os braços autoritativos 0/10/20/30%; 5/15/25% eram duplicatas defasadas e não entram.
 
 -- Células decomponíveis: base do recálculo econômico no navegador.
 create table if not exists lab_cells (
   behavior_segment    text not null,
   category            text not null check (category in ('Gold','Platinum','Black')),
-  price_increase_pct  int  not null check (price_increase_pct between 0 and 30),
+  price_increase_pct  int  not null check (price_increase_pct in (0, 10, 20, 30)),
   n_cards             numeric(12,2) not null,
   retained            numeric(12,4) not null,   -- cartões retidos esperados no reajuste
   tpv                 numeric(18,2) not null,   -- TPV retido
@@ -45,7 +47,7 @@ select
 from lab_cells;
 
 -- Referência rápida das políticas (reajuste por célula) usadas no dashboard.
--- Os números de referência (R$ 22,97 mi base; +3pp = R$ 25,83 mi) estão em docs/.
+-- Números de referência (R$ 22,97 mi base; +3pp = R$ 25,61 mi) em scripts/reference_numbers.json.
 -- Política ótima por célula:
 create or replace view v_optimal_policy as
 select distinct on (behavior_segment, category)

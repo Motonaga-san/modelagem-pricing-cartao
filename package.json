@@ -8,20 +8,31 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
     "test": "vitest run",
-    "validate": "python scripts/validate_numbers.py"
+    "smoke": "node scripts/smoke.mjs",
+    "validate": "python scripts/validate_numbers.py",
+    "check": "npm run typecheck && npm run lint && npm test && npm run validate"
+  },
+  "engines": {
+    "node": ">=20.9"
   },
   "dependencies": {
-    "next": "16.2.9",
+    "next": "^16.5.1",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^24.19.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "jsdom": "^31.0.1",
     "typescript": "^5",
     "vitest": "^5.1.2"
   }

@@ -1,0 +1,141 @@
+{
+  "generated_by": "scripts/export_lab_data.py",
+  "grid": [
+    0.0,
+    10.0,
+    20.0,
+    30.0
+  ],
+  "n_cards": 40000.0,
+  "assumptions": {
+    "interchange": 0.0171,
+    "revolve_net_monthly": 0.01,
+    "opex_year": 180,
+    "rewards": {
+      "Gold": 0.002,
+      "Platinum": 0.005,
+      "Black": 0.009
+    },
+    "base_fee": {
+      "Gold": 300,
+      "Platinum": 600,
+      "Black": 1200
+    }
+  },
+  "policies": [
+    {
+      "name": "Sem reajuste",
+      "profit": 22970927.46,
+      "churn": 0.06218025,
+      "by_segment": {
+        "Baixo uso|Black": 0.0,
+        "Baixo uso|Gold": 0.0,
+        "Baixo uso|Platinum": 0.0,
+        "Revolver|Black": 0.0,
+        "Revolver|Gold": 0.0,
+        "Revolver|Platinum": 0.0,
+        "Transacionador|Black": 0.0,
+        "Transacionador|Gold": 0.0,
+        "Transacionador|Platinum": 0.0,
+        "Viajante|Black": 0.0,
+        "Viajante|Gold": 0.0,
+        "Viajante|Platinum": 0.0
+      }
+    },
+    {
+      "name": "Uniforme +10%",
+      "profit": 24274158.36,
+      "churn": 0.08318475,
+      "by_segment": {
+        "Baixo uso|Black": 10.0,
+        "Baixo uso|Gold": 10.0,
+        "Baixo uso|Platinum": 10.0,
+        "Revolver|Black": 10.0,
+        "Revolver|Gold": 10.0,
+        "Revolver|Platinum": 10.0,
+        "Transacionador|Black": 10.0,
+        "Transacionador|Gold": 10.0,
+        "Transacionador|Platinum": 10.0,
+        "Viajante|Black": 10.0,
+        "Viajante|Gold": 10.0,
+        "Viajante|Platinum": 10.0
+      }
+    },
+    {
+      "name": "Uniforme +20%",
+      "profit": 25262357.19,
+      "churn": 0.12255375,
+      "by_segment": {
+        "Baixo uso|Black": 20.0,
+        "Baixo uso|Gold": 20.0,
+        "Baixo uso|Platinum": 20.0,
+        "Revolver|Black": 20.0,
+        "Revolver|Gold": 20.0,
+        "Revolver|Platinum": 20.0,
+        "Transacionador|Black": 20.0,
+        "Transacionador|Gold": 20.0,
+        "Transacionador|Platinum": 20.0,
+        "Viajante|Black": 20.0,
+        "Viajante|Gold": 20.0,
+        "Viajante|Platinum": 20.0
+      }
+    },
+    {
+      "name": "Uniforme +30%",
+      "profit": 25629491.02,
+      "churn": 0.18504825,
+      "by_segment": {
+        "Baixo uso|Black": 30.0,
+        "Baixo uso|Gold": 30.0,
+        "Baixo uso|Platinum": 30.0,
+        "Revolver|Black": 30.0,
+        "Revolver|Gold": 30.0,
+        "Revolver|Platinum": 30.0,
+        "Transacionador|Black": 30.0,
+        "Transacionador|Gold": 30.0,
+        "Transacionador|Platinum": 30.0,
+        "Viajante|Black": 30.0,
+        "Viajante|Gold": 30.0,
+        "Viajante|Platinum": 30.0
+      }
+    },
+    {
+      "name": "Segmentada (ótima)",
+      "profit": 25824710.82,
+      "churn": 0.12395695,
+      "by_segment": {
+        "Baixo uso|Black": 30.0,
+        "Baixo uso|Gold": 18.0,
+        "Baixo uso|Platinum": 10.0,
+        "Revolver|Black": 30.0,
+        "Revolver|Gold": 30.0,
+        "Revolver|Platinum": 30.0,
+        "Transacionador|Black": 30.0,
+        "Transacionador|Gold": 20.0,
+        "Transacionador|Platinum": 30.0,
+        "Viajante|Black": 30.0,
+        "Viajante|Gold": 30.0,
+        "Viajante|Platinum": 30.0
+      }
+    },
+    {
+      "name": "Segmentada (churn +3pp máx.)",
+      "profit": 25606388.11,
+      "churn": 0.0897974,
+      "by_segment": {
+        "Baixo uso|Black": 11.0,
+        "Baixo uso|Gold": 5.0,
+        "Baixo uso|Platinum": 6.0,
+        "Revolver|Black": 30.0,
+        "Revolver|Gold": 27.0,
+        "Revolver|Platinum": 29.0,
+        "Transacionador|Black": 30.0,
+        "Transacionador|Gold": 19.0,
+        "Transacionador|Platinum": 22.0,
+        "Viajante|Black": 30.0,
+        "Viajante|Gold": 29.0,
+        "Viajante|Platinum": 30.0
+      }
+    }
+  ]
+}

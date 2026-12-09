@@ -16,8 +16,10 @@ O objetivo é escolher **quanto reajustar a anuidade** de cada grupo de clientes
 O lucro não é "prever churn"; é uma **decisão econômica**:
 
 ```
-lucro(política) = Σ_células [ receita_anuidade + intercâmbio + rotativo − recompensas − opex ] × retenção
+margem(política) = Σ_células [ receita_anuidade + intercâmbio + rotativo − recompensas − opex ] × retenção
 ```
+
+> Neste manual, "lucro" e "margem" significam **margem de contribuição de 12 meses**: não inclui perdas, funding, tributos, fraude nem custo de capital.
 
 A página permite mexer nas duas partes dessa equação: **(a) a resposta comportamental ao preço** (curvas de churn por segmento e sensibilidade) e **(b) a economia unitária** (intercâmbio, rotativo, opex, recompensas, anuidade).
 
@@ -121,7 +123,7 @@ O **expoente 1,15** torna o efeito do preço **convexo**: os primeiros pontos pe
 - **Efeitos simultâneos:**
   1. **Receita de anuidade:** `fee_base × (1 + d/100)`.
   2. **Churn:** sobe ao longo da curva da célula.
-- **Como é usado no cálculo:** o site interpola linearmente a curva da célula, que foi estimada nos pontos `d ∈ {0, 5, 10, 15, 20, 25, 30}`.
+- **Como é usado no cálculo:** o site interpola linearmente a curva da célula, que foi estimada nos braços autoritativos `d ∈ {0, 10, 20, 30}`. Os nós intermediários de 5/15/25% dos artefatos antigos eram duplicatas do nó inferior e foram descartados.
 
 **Controles de política:**
 
@@ -224,7 +226,7 @@ Onde `escala = retained_ajustado / retained_modelo` propaga a retenção a todos
 - **Churn por braço (IC 95%)** — bootstrap percentil do churn em cada braço do piloto. Mostra a incerteza amostral da resposta.
 - **Elasticidade por perfil** — elasticidade-preço da retenção (arco 0→20%): `%Δretenção / %Δpreço`. Valores de menor magnitude = perfil tolerante.
 - **Recuperação do γ** — o modelo estrutural (dose não linear + interação por categoria) recupera o γ verdadeiro dentro do IC? "OK" indica validação interna bem-sucedida.
-- **Lucro por política (IC 95%)** — bootstrap em nível de cliente, condicionado ao gerador.
+- **Lucro por política (IC 95%)** — bootstrap paramétrico de contagens retidas (Binomial por célula), condicionado ao gerador.
 - **Causalidade × observacional** — coeficiente "ingênuo" de uma base observacional (com seleção) vs. o coeficiente ajustado do piloto randomizado. A diferença **demonstra viés de seleção**; não é uma estimativa do viés de um banco real.
 - **Piloto estendido (40–50%)** — braços simulados para Viajante/Revolver/Transacionador. **Extrapolação** da função do gerador; serve para testar código e explorar cenários, não como evidência.
 - **Uplift** — modelo exploratório de efeito individual (interações tratamento × características). A comparação de política é **in-sample e model-based**; não prova ganho causal generalizável.
@@ -304,9 +306,9 @@ Registre: premissas usadas (e fontes), política escolhida, métricas, sensibili
 ## 6. Exemplos guiados
 
 ### Exemplo A — Baseline vs. guardrail (economia base)
-- **Sem reajuste:** lucro ≈ **R$ 22,97 mi**, churn ≈ **6,22%**.
-- **Segmentada +3pp:** lucro ≈ **R$ 25,83 mi** (+12,5%), churn ≈ **7,21%** (+≈1 pp).
-- Leitura: captura-se a maior parte do ganho de lucro com um aumento de churn modesto e controlado.
+- **Sem reajuste:** margem ≈ **R$ 22,97 mi**, churn ≈ **6,22%**.
+- **Segmentada +3pp:** margem ≈ **R$ 25,61 mi** (+11,5%), churn ≈ **8,98%** (+≈2,8 pp).
+- Leitura: captura-se a maior parte do ganho de margem com um aumento de churn controlado.
 
 ### Exemplo B — Errar o intercâmbio derruba o lucro
 - Base TPV retido ≈ R$ 1,16 bi. A receita de intercâmbio é ≈ `1,16 bi × 1,71% ≈ R$ 19,8 mi`.
@@ -319,7 +321,7 @@ Registre: premissas usadas (e fontes), política escolhida, métricas, sensibili
 - Leitura: a **robustez** é mais importante que o ótimo pontual.
 
 ### Exemplo D — CLV inverte o ranking
-- Com desconto 12%, cross-sell R$60/ano e reposição R$150, a política **segmentada com limite de +3 pp** tende a superar a **segmentada irrestrita** em CLV/cartão (≈ R$ 2.029/cartão no cenário do relatório).
+- Com desconto 12%, cross-sell R$60/ano e reposição R$150, a política **segmentada com limite de +3 pp** tende a superar a **segmentada irrestrita** em CLV/cartão (≈ R$ 2.004/cartão no cenário base; a irrestrita ≈ R$ 1.896).
 - Leitura: menos churn no ano 1 compõe ao longo do horizonte (5 anos no default). O ranking depende do cenário — teste.
 
 ---
@@ -363,12 +365,13 @@ Registre: premissas usadas (e fontes), política escolhida, métricas, sensibili
 
 ## 9. Onde olhar no código e nos dados
 
-- `lib/model.ts` — referência canônica das fórmulas (interpolação, células, política, CLV); o cockpit espelha.
-- `lib/labDataset.ts` — adaptador de `public/lab_data.json` para as props do cockpit (curvas, presets, evidência).
-- `components/PricingLab.tsx` — cockpit autocontido: barra sticky, abas, matriz heatmap, gráficos SVG e export JSON.
+- `lib/pricingModel.ts` — referência canônica das fórmulas (interpolação, células, política, CLV); o cockpit espelha.
+- `lib/labDataset.ts` — adaptador validado de `public/lab_data.json` para as props do cockpit (curvas, presets, evidência).
+- `components/PricingLab.tsx` — orquestrador do cockpit: barra sticky, abas, estado de política/economia e export JSON.
+- `components/lab/` — abas (`SimulatorTab`, `ClvTab`, `EvidenceTab`, `SourcesTab`), KPI bar e helpers compartilhados.
 - `public/lab_data.json` — dataset que o site carrega (células decompostas, políticas, evidência, fontes).
-- `scripts/export_lab_data.py` — como o dataset é derivado das curvas do pipeline.
-- `scripts/validate_numbers.py` — reconstrução dos números de referência (base R$ 22,97 mi; +3pp R$ 25,83 mi).
+- `scripts/export_lab_data.py` — como o dataset é derivado das curvas do pipeline e como os presets são reotimizados.
+- `scripts/validate_numbers.py` — reconstrução dos números de referência (base R$ 22,97 mi; +3pp R$ 25,61 mi).
 - `sql/lab_schema.sql` — esquema opcional para Supabase (tabela `lab_cells` + views + RLS).
 - `docs/fontes_parametros.md` — fontes, datas e separação entre dado público e hipótese.
 - `docs/recomendacao_executiva.md` — leitura executiva e limitações.

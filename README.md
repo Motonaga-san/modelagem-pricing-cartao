@@ -2,7 +2,7 @@
 
 Laboratório interativo para explorar **pricing de anuidade de cartões de crédito** sobre uma base **100% sintética**.
 Altere parâmetros econômicos, reajustes por segmento, sensibilidade ao preço e cenários de CLV e veja, ao vivo,
-o efeito em **receita, lucro, TPV e churn** em 12 meses.
+o efeito em **receita, margem de contribuição, TPV e churn** em 12 meses.
 
 > ⚠️ Dados sintéticos. Resultados demonstram metodologia e comportamento do gerador; **não** são recomendação
 > comercial para carteira real. Ver "Limitações".
@@ -11,14 +11,14 @@ o efeito em **receita, lucro, TPV e churn** em 12 meses.
 
 ## O que a página faz
 
-- **Cockpit com KPIs fixos**: barra sticky com lucro, receita, TPV retido e churn, com delta vs. sem reajuste e
+- **Cockpit com KPIs fixos**: barra sticky com margem de contribuição, receita, TPV retido e churn, com delta vs. sem reajuste e
   atualização ao vivo; botão para copiar o cenário (JSON) e acesso ao manual.
 - **Abas temáticas**: *Simulador & Políticas*, *CLV de Longo Prazo* (3–7 anos), *Evidência Estatística* e
   *Parâmetros & Fontes*, com deep links (`#clv`, `#evidence`, `#sources`).
 - **Matriz de reajuste** segmento × categoria (Viajante, Revolver, Baixo uso, Transacionador × Gold, Platinum,
   Black), de 0% a 30%, com heatmap de risco (verde/âmbar/rosa), sliders estilizados e presets: sem reajuste,
-  uniforme +10/+20/+30%, segmentada ótima e segmentada com guardrail de churn +3 pp. Presets otimizados exibem
-  aviso quando a economia base muda.
+  uniforme +10/+20/+30%, segmentada ótima e segmentada com guardrail de churn +3 pp. As curvas usam os quatro
+  braços do piloto (0/10/20/30%) com interpolação linear. Presets otimizados exibem aviso quando a economia base muda.
 - **Parâmetros econômicos e sensibilidade**: intercâmbio, margem líquida do rotativo, opex por cartão, custo de
   recompensas, nível de anuidade e multiplicador de churn (0,5×–2,0×).
 - **Gráficos SVG**: lucro por política, curva de lucro × churn com área em gradiente, marcador da política uniforme
@@ -40,7 +40,9 @@ o efeito em **receita, lucro, TPV e churn** em 12 meses.
 ## Como o cálculo funciona
 
 Cada célula `(segmento, categoria, reajuste d)` é decomponível em componentes econômicos separados, derivados do
-pipeline sintético original (`scripts/source-data/segment_curves.csv`):
+pipeline sintético original (`scripts/source-data/segment_curves.csv`). As curvas usam os quatro braços
+autoritativos do piloto — **0/10/20/30%** — e interpolação linear entre eles. Os nós de 5/15/25% dos artefatos
+originais eram duplicatas defasadas do nó inferior e foram descartados pelo export.
 
 | Componente | Derivação |
 |---|---|
@@ -50,31 +52,34 @@ pipeline sintético original (`scripts/source-data/segment_curves.csv`):
 | `revolve` | `(exp_other_rev − tpv·TIC) / (rotativo_net·12)` — saldo rotativo retido |
 | `rewards` | `exp_cost − retained·opex` — custo de recompensas retido |
 
-A fórmula canônica está em `lib/model.ts`. O cockpit (`components/PricingLab.tsx`) espelha essas mesmas fórmulas
-e recebe as curvas completas de cada célula via `lib/labDataset.ts`, que converte `public/lab_data.json` no formato
+A fórmula canônica está em `lib/pricingModel.ts`. O cockpit (`components/PricingLab.tsx`) espelha essas mesmas fórmulas
+e recebe as curvas completas de cada célula via `lib/labDataset.ts`, que valida `public/lab_data.json` e o converte no formato
 do componente.
 
 ```
-receita = fee_base·feeMult·(1+d/100) + tpv·intercâmbio + revolve·rotativo_net·12
-custo   = rewards·rewardsMult + retained·opex
-lucro   = receita − custo
-churn   = churn_base + sensibilidade·(churn_modelo(d) − churn_base)
+receita  = fee_base·feeMult·(1+d/100) + tpv·intercâmbio + revolve·rotativo_net·12
+custo    = rewards·rewardsMult + retained·opex
+margem   = receita − custo
+churn    = churn_base + sensibilidade·(churn_modelo(d) − churn_base)
 ```
 
-A validação de fumaça (`scripts/validate_numbers.py`) reconstrói os números de referência do relatório:
-base R$ 22,97 mi e segmentada +3 pp R$ 25,83 mi (desvio < 0,05%). O adaptador injeta as curvas completas, então
+A validação (`scripts/validate_numbers.py`) reconstrói os números de `scripts/reference_numbers.json`:
+base R$ 22,97 mi e segmentada +3 pp R$ 25,61 mi (desvio < 0,0001%). O adaptador injeta as curvas completas, então
 KPIs, presets e a curva do cockpit usam exatamente a mesma economia validada.
+
+> "Margem" aqui é **margem de contribuição** de 12 meses: não inclui perdas, funding, tributos, fraude nem custo de capital.
 
 ## Estrutura
 
 ```
 app/                 layout, página (SSG), manual e estilos globais
-components/          PricingLab.tsx (cockpit interativo autocontido)
-lib/                 labDataset (adaptador JSON→props), model/types/format (referência canônica)
+components/          PricingLab.tsx (orquestrador) + lab/ (abas, KPIs e gráficos)
+lib/                 pricingModel (canônico), labDataset (adaptador validado), format
 public/lab_data.json dataset validado consumido pelo site
 scripts/
-  export_lab_data.py gera public/lab_data.json a partir de source-data/
-  validate_numbers.py confere os números contra o relatório
+  export_lab_data.py gera public/lab_data.json e reference_numbers.json
+  validate_numbers.py confere os números e a integridade da grade
+  smoke.mjs          sobe o build e valida rotas públicas
   source-data/       insumos congelados do pipeline original
 sql/lab_schema.sql   esquema opcional para Supabase (tabela + views + RLS)
 docs/                fontes dos parâmetros e recomendação executiva
@@ -83,11 +88,17 @@ docs/                fontes dos parâmetros e recomendação executiva
 ## Rodar localmente
 
 ```bash
-npm install
+npm ci
 python scripts/export_lab_data.py   # regenera public/lab_data.json (opcional)
 npm run dev                          # http://localhost:3000
 npm run typecheck                    # tsc --noEmit
+npm run lint                         # eslint
+npm test                             # vitest
 npm run build                        # build de produção
+npm run smoke                        # sobe o build e testa rotas
+python scripts/validate_numbers.py  # confere dataset e referências
+npm run check                        # typecheck + lint + testes + validação
+npm audit --audit-level=high         # dependências
 ```
 
 ## Atualizar dados
@@ -129,22 +140,22 @@ Detalhe e URLs em `docs/fontes_parametros.md`.
 
 ## Números de referência (12 meses, 40 mil cartões)
 
-| Política | Lucro | Churn |
+| Política | Margem | Churn |
 |---|---:|---:|
 | Sem reajuste | R$ 22,97 mi | 6,22% |
 | Uniforme +20% | R$ 25,26 mi | 12,26% |
-| Segmentada (ótima) | R$ 26,13 mi | 12,25% |
-| Segmentada (churn +3 pp máx.) | R$ 25,83 mi | 7,21% |
+| Segmentada (ótima) | R$ 25,82 mi | 12,40% |
+| Segmentada (churn +3 pp máx.) | R$ 25,61 mi | 8,98% |
 
 ## Limitações
 
 - Base inteiramente sintética; sem validação empírica em clientes reais.
-- Intervalos bootstrap não cobrem incerteza de especificação nem validade externa.
+- Curvas estimadas em quatro braços (0/10/20/30%) com interpolação linear; não há resposta contínua observada.
+- Intervalos bootstrap de lucro são paramétricos (churn binomial por célula) e não cobrem incerteza de especificação nem validade externa.
 - Uplift é exploratório e in-sample; CLV depende de premissas hipotéticas.
 - Reajustes de 40–50% (piloto estendido) extrapolam a função do gerador.
-- Não inclui concorrência, custo de capital, perdas, tributos, fraude e custo de atendimento reais.
+- A contabilidade é estática de 12 meses (sem timing intra-anual do churn) e não inclui concorrência, custo de capital, perdas, tributos, fraude e custo de atendimento reais.
 
-## Licença / uso
+## Licença
 
-Projeto de estudo metodológico (portfólio). Uso comercial exige recalibração com dados internos do emissor e
-um piloto controlado.
+MIT — ver `LICENSE`.

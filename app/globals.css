@@ -34,7 +34,7 @@
   --accent-indigo: var(--bbi-red);
   --accent-indigo-soft: #fbeef1;
 
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', Arial, Helvetica, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   --radius-sm: 2px;
@@ -873,5 +873,54 @@ table.quant-table tr:last-child td {
     display: block;
     overflow-x: auto;
     white-space: nowrap;
+  }
+  .workspace {
+    padding: 16px 12px 36px;
+    gap: 16px;
+  }
+  .sticky-kpi-inner {
+    padding: 8px 12px;
+  }
+  .sticky-kpis-grid {
+    gap: 8px;
+  }
+  .mini-kpi {
+    padding: 7px 9px;
+  }
+  .mini-kpi-value {
+    font-size: 17px;
+  }
+  .hero-header,
+  .card {
+    padding: 16px;
+  }
+  .hero-title {
+    font-size: clamp(24px, 7vw, 32px);
+    line-height: 1.15;
+  }
+  .tabs-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .tab-btn {
+    white-space: nowrap;
+  }
+  .chart-box {
+    overflow-x: auto;
+  }
+  .chart-box svg {
+    min-width: 520px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

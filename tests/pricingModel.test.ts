@@ -10,12 +10,15 @@ import {
   evaluateCell,
   evaluatePolicyTotals,
   guardrailReport,
-  interpolateChurn,
   interpolateSeries,
   zeroPolicy,
 } from '../lib/pricingModel';
 
-const raw = JSON.parse(readFileSync(resolve(process.cwd(), 'public/lab_data.json'), 'utf8'));
+const readJson = (relative: string): any =>
+  JSON.parse(readFileSync(resolve(process.cwd(), relative), 'utf8'));
+
+const raw = readJson('public/lab_data.json');
+const reference = readJson('scripts/reference_numbers.json');
 const data = buildLabDataset(raw);
 const baseEcon: EconParams = {
   interchange: raw.meta.assumptions.interchange * 100,
@@ -26,19 +29,37 @@ const baseEcon: EconParams = {
   priceSensitivity: 1,
 };
 
+const GRID = [0, 10, 20, 30];
+const DS = Array.from({ length: 31 }, (_, i) => i);
+const NAME_TO_PRESET: Record<string, PresetKey> = {
+  'Sem reajuste': 'none',
+  'Uniforme +10%': 'unif10',
+  'Uniforme +20%': 'unif20',
+  'Uniforme +30%': 'unif30',
+  'Segmentada (ótima)': 'seg_opt',
+  'Segmentada (churn +3pp máx.)': 'seg_guardrail',
+};
+const expectedPolicyProfits: Record<string, number> = Object.fromEntries(
+  reference.policies.map((p: { name: string; profit: number }) => [p.name, p.profit]),
+);
+const expectedPolicyChurn: Record<string, number> = Object.fromEntries(
+  reference.policies.map((p: { name: string; churn: number }) => [p.name, p.churn]),
+);
+
 const relErr = (value: number, ref: number): number => Math.abs(value - ref) / Math.abs(ref);
 const close = (actual: number, expected: number, digits = 6): void => {
   expect(Math.abs(actual - expected)).toBeLessThan(10 ** -digits);
 };
 
-const expectedPolicyProfits: Record<string, number> = {
-  'Sem reajuste': 22_970_927,
-  'Uniforme +10%': 24_274_158,
-  'Uniforme +20%': 25_262_357,
-  'Uniforme +30%': 25_629_491,
-  'Segmentada (ótima)': 26_130_952,
-  'Segmentada (churn +3pp máx.)': 25_834_563,
+const mapFor = (preset: PresetKey): Record<string, number> => {
+  const map: Record<string, number> = {};
+  for (const cell of data.cells) {
+    map[`${cell.segment}__${cell.category}`] = cell.preset_d[preset];
+  }
+  return map;
 };
+
+const cloneRaw = (): any => JSON.parse(JSON.stringify(raw));
 
 describe('pricing model', () => {
   describe('interpolation', () => {
@@ -69,7 +90,7 @@ describe('pricing model', () => {
 
     it('mantém churn entre 0 e 0,99 para d de 0 a 30', () => {
       for (const cell of data.cells) {
-        for (const d of [0, 5, 10, 15, 20, 25, 30]) {
+        for (const d of DS) {
           const res = evaluateCell(cell, d, baseEcon);
           expect(res.churn).toBeGreaterThanOrEqual(0);
           expect(res.churn).toBeLessThanOrEqual(0.99);
@@ -78,14 +99,23 @@ describe('pricing model', () => {
       }
     });
 
-    it('churn é não decrescente com d', () => {
-      const ds = [0, 5, 10, 15, 20, 25, 30];
+    it('churn é estritamente crescente com d (sem platôs)', () => {
       for (const cell of data.cells) {
         let prev = -1;
-        for (const d of ds) {
+        for (const d of DS) {
           const churn = evaluateCell(cell, d, baseEcon).churn;
-          expect(churn).toBeGreaterThanOrEqual(prev - 1e-9);
+          expect(churn).toBeGreaterThan(prev + 1e-12);
           prev = churn;
+        }
+      }
+    });
+
+    it('não há almoço grátis nos antigos nós 5/15/25', () => {
+      for (const cell of data.cells) {
+        for (const d of [5, 15, 25]) {
+          const churn = evaluateCell(cell, d, baseEcon).churn;
+          const churnPrev = evaluateCell(cell, d - 5, baseEcon).churn;
+          expect(churn).toBeGreaterThan(churnPrev + 1e-9);
         }
       }
     });
@@ -102,38 +132,35 @@ describe('pricing model', () => {
 
   describe('policy totals', () => {
     it('reproduz os lucros de referência das políticas', () => {
-      const zero = zeroPolicy(data.cells);
-      const base = evaluatePolicyTotals(data.cells, zero, baseEcon);
-      expect(relErr(base.profit, expectedPolicyProfits['Sem reajuste'])).toBeLessThan(0.0005);
-
-      for (const preset of Object.keys(expectedPolicyProfits)) {
-        if (preset === 'Sem reajuste') continue;
-        const key = preset as keyof typeof expectedPolicyProfits;
-        const map: Record<string, number> = {};
-        for (const cell of data.cells) {
-          const mapKey: PresetKey = key === 'Sem reajuste' ? 'none' : key === 'Uniforme +10%' ? 'unif10' : key === 'Uniforme +20%' ? 'unif20' : key === 'Uniforme +30%' ? 'unif30' : key === 'Segmentada (ótima)' ? 'seg_opt' : 'seg_guardrail';
-          map[`${cell.segment}__${cell.category}`] = cell.preset_d[mapKey] ?? 0;
-        }
-        const tot = evaluatePolicyTotals(data.cells, map, baseEcon);
-        expect(relErr(tot.profit, expectedPolicyProfits[key])).toBeLessThan(0.0005);
+      for (const [name, profit] of Object.entries(expectedPolicyProfits)) {
+        const preset = NAME_TO_PRESET[name];
+        const tot = evaluatePolicyTotals(data.cells, mapFor(preset), baseEcon);
+        expect(relErr(tot.profit, profit)).toBeLessThan(1e-9);
+        close(tot.churn, expectedPolicyChurn[name], 7);
       }
     });
 
     it('decomposição de receita e custo é consistente', () => {
-      const map: Record<string, number> = {};
-      for (const cell of data.cells) map[`${cell.segment}__${cell.category}`] = 20;
-      const t = evaluatePolicyTotals(data.cells, map, baseEcon);
+      const t = evaluatePolicyTotals(data.cells, mapFor('unif20'), baseEcon);
       close(t.revenue, t.feeRev + t.interchangeRev + t.interestRev, 4);
       close(t.cost, t.rewardsCost + t.opexCost, 4);
       close(t.profit, t.revenue - t.cost, 4);
     });
 
     it('uniforme +30 rompe o guardrail agregado e por célula', () => {
-      const map: Record<string, number> = {};
-      for (const cell of data.cells) map[`${cell.segment}__${cell.category}`] = 30;
-      const rep = guardrailReport(data.cells, map, baseEcon);
+      const rep = guardrailReport(data.cells, mapFor('unif30'), baseEcon);
       expect(rep.breaches.length).toBeGreaterThan(0);
       expect(rep.aggregateBreached).toBe(true);
+    });
+
+    it('uniforme +25 não empata com +20 (não há nó duplicado)', () => {
+      const map20 = mapFor('unif20');
+      const map25: Record<string, number> = {};
+      for (const cell of data.cells) map25[`${cell.segment}__${cell.category}`] = 25;
+      const t20 = evaluatePolicyTotals(data.cells, map20, baseEcon);
+      const t25 = evaluatePolicyTotals(data.cells, map25, baseEcon);
+      expect(t25.churn).toBeGreaterThan(t20.churn + 0.01);
+      expect(t25.profit).toBeGreaterThan(t20.profit);
     });
   });
 
@@ -147,24 +174,16 @@ describe('pricing model', () => {
     });
 
     it('preset seg_guardrail respeita o limite por célula na economia base', () => {
-      const map: Record<string, number> = {};
-      for (const cell of data.cells) {
-        map[`${cell.segment}__${cell.category}`] = cell.preset_d['seg_guardrail'] ?? 0;
-      }
-      const rep = guardrailReport(data.cells, map, baseEcon);
+      const rep = guardrailReport(data.cells, mapFor('seg_guardrail'), baseEcon);
       expect(rep.breaches.length).toBe(0);
       expect(rep.maxCellDeltaPp).toBeLessThanOrEqual(MAX_CELL_GUARDRAIL_PP + 1e-6);
     });
 
-    it('sensibilidade alta viola por célula sem necessariamente romper o agregado', () => {
-      const map: Record<string, number> = {};
-      for (const cell of data.cells) {
-        map[`${cell.segment}__${cell.category}`] = cell.preset_d['seg_guardrail'] ?? 0;
-      }
+    it('sensibilidade alta viola o limite por célula', () => {
       const sens2 = { ...baseEcon, priceSensitivity: 2 };
-      const rep = guardrailReport(data.cells, map, sens2);
+      const rep = guardrailReport(data.cells, mapFor('seg_guardrail'), sens2);
       expect(rep.breaches.length).toBeGreaterThan(0);
-      expect(rep.aggregateBreached).toBe(false);
+      expect(rep.maxCellDeltaPp).toBeGreaterThan(MAX_CELL_GUARDRAIL_PP);
     });
   });
 
@@ -212,16 +231,19 @@ describe('pricing model', () => {
   });
 
   describe('dataset adapter', () => {
-    it('tem 12 células e total de cartões coerente', () => {
+    it('tem 12 células, grade de 4 braços e total de cartões coerente', () => {
       expect(data.cells.length).toBe(12);
+      expect(data.grid).toEqual(GRID);
       const sum = data.cells.reduce((acc: number, c: CellData) => acc + c.n_cards, 0);
-      expect(sum).toBe(data.total_cards);
+      close(sum, data.total_cards, 6);
+      expect(data.integrity.dropped_duplicate_points).toBe(36);
     });
 
-    it('curvas têm tamanhos iguais e presets dentro do suporte', () => {
+    it('curvas têm tamanhos iguais, nós autoritativos e presets dentro do suporte', () => {
       for (const cell of data.cells) {
+        expect(cell.curve_d).toEqual(GRID);
         expect(cell.curve_d.length).toBe(cell.curve_churn.length);
-        expect(cell.curve_d.length).toBeGreaterThan(0);
+        expect(cell.curve_d.length).toBe(cell.curve_fee?.length);
         for (const key of Object.keys(cell.preset_d)) {
           const d = cell.preset_d[key as keyof typeof cell.preset_d];
           expect(d).toBeGreaterThanOrEqual(0);
@@ -237,6 +259,57 @@ describe('pricing model', () => {
       }
     });
 
+    it('expõe CIs de elasticidade e URLs de fontes', () => {
+      for (const row of data.elasticity) {
+        expect(row.ci_low).not.toBeNull();
+        expect(row.ci_high).not.toBeNull();
+        expect(row.ci_low!).toBeLessThan(row.ci_high!);
+      }
+      expect(data.sources.some((s) => s.url.startsWith('https://'))).toBe(true);
+      expect(data.sources.filter((s) => s.nature === 'hipótese').every((s) => s.url === '')).toBe(true);
+    });
+
+    it('CIs de lucro contêm os pontos de referência', () => {
+      const byName = Object.fromEntries(reference.policies.map((p: any) => [p.name, p.profit]));
+      for (const row of data.policy_ci) {
+        const point = byName[row.policy];
+        expect(point).toBeDefined();
+        expect(row.ci_low_m * 1_000_000).toBeLessThanOrEqual(point + 1);
+        expect(row.ci_high_m * 1_000_000).toBeGreaterThanOrEqual(point - 1);
+      }
+    });
+
+    it('rejeita dataset sem grade autoritativa', () => {
+      const bad = cloneRaw();
+      bad.meta.grid = [0, 5, 10, 15, 20, 25, 30];
+      expect(() => buildLabDataset(bad)).not.toThrow();
+      bad.meta.grid = [5, 10, 20, 30];
+      expect(() => buildLabDataset(bad)).toThrow(/meta\.grid/);
+    });
+
+    it('rejeita platô/artefato e célula sem preset', () => {
+      const plateau = cloneRaw();
+      plateau.cells[0].points[1].retained = plateau.cells[0].points[0].retained;
+      expect(() => buildLabDataset(plateau)).toThrow(/estritamente decrescente/);
+
+      const missingPreset = cloneRaw();
+      delete missingPreset.presets.unif20;
+      missingPreset.policies = missingPreset.policies.filter(
+        (p: { name: string }) => !/uniforme.*20/i.test(p.name),
+      );
+      expect(() => buildLabDataset(missingPreset)).toThrow(/presets\.unif20/);
+    });
+
+    it('rejeita números inválidos e total de cartões incoerente', () => {
+      const negative = cloneRaw();
+      negative.cells[0].points[0].fee_base = -1;
+      expect(() => buildLabDataset(negative)).toThrow(/fee_base/);
+
+      const mismatch = cloneRaw();
+      mismatch.meta.n_cards = 1;
+      expect(() => buildLabDataset(mismatch)).toThrow(/meta\.n_cards/);
+    });
+
     it('zeroPolicy zera todas as células', () => {
       const zero = zeroPolicy(data.cells);
       expect(Object.keys(zero).length).toBe(data.cells.length);
@@ -246,10 +319,3 @@ describe('pricing model', () => {
     });
   });
 });
-
-
-
-
-
-
-
