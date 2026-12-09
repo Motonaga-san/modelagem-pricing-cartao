@@ -623,8 +623,10 @@ table.quant-table tr:last-child td {
 
 .chart-box svg {
   width: 100%;
+  max-width: 640px;
   height: auto;
   display: block;
+  margin: 0 auto;
 }
 
 .chart-tooltip {
