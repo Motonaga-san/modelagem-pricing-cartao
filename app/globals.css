@@ -296,6 +296,13 @@ body {
   flex-wrap: wrap;
 }
 
+.scenario-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
 .tab-btn {
   appearance: none;
   background: transparent;
